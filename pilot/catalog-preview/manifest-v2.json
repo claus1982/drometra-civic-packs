@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "publishedAt": "2026-12-07T16:40:00Z",
+  "expiresAt": "2027-03-07",
+  "sourceDataset": "BAN",
+  "attribution": "Base Adresse Nationale (adresse.data.gouv.fr), Licence Ouverte / Open Licence 2.0 (Etalab); données reformatées.",
+  "licenseUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+  "packs": [
+    {
+      "country": "FR",
+      "areaType": "area",
+      "areaCode": "75",
+      "areaName": "Paris",
+      "regionCode": 11,
+      "regionName": "Île-de-France",
+      "generation": 20261207,
+      "formatVersion": 2,
+      "sourceSnapshot": "2026-12-07",
+      "sourceSha256": "d4bd0e5f974a946d6c85428f8bf556867e2ae106a85328e827fc594c212cc3ff",
+      "objectPath": "civic-fr-75-20261207-2426c7c5cf81dc52.pack.dbr",
+      "releaseTag": "fr-2026-12-07",
+      "encoding": "drmc-delta1+br",
+      "downloadBytes": 729704,
+      "installedBytes": 3996625,
+      "sha256Download": "28587416c558b0fa8627bbb8293ff4d04b9251dbe06a8bae957438398f5b4c5b",
+      "sha256Installed": "2426c7c5cf81dc52a2042b30ccac86cf45e34d808ca6f54d5771f195b6ccccb4",
+      "municipalityCount": 20,
+      "streetCount": 6066,
+      "accessCount": 152625,
+      "accessWithPointCount": 152625,
+      "sourceDataset": "BAN",
+      "attribution": "Base Adresse Nationale (adresse.data.gouv.fr), Licence Ouverte / Open Licence 2.0 (Etalab); données reformatées.",
+      "licenseUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+      "expiresAt": "2027-03-07"
+    }
+  ]
+}
