@@ -7,8 +7,8 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "license": "CC-BY-4.0",
   "redistribution": {
-    "evidence": "https://creativecommons.org/licenses/by/4.0/",
-    "verifiedOn": "2026-12-07"
+    "evidence": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "verifiedOn": "2026-12-22"
   },
   "fetch": { "kind": "manual", "cadenceDays": 90 },
   "expiryMonths": 3,

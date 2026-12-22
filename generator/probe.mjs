@@ -37,14 +37,26 @@ export function decide(descriptor, entry, answer, now) {
     : { country: descriptor.country, status: "current", reason: `source unchanged, packs valid ${untilExpiry} more days`, probe: answer };
 }
 
-async function ask(descriptor, fetchImpl) {
-  if (descriptor.fetch.kind !== "http") return undefined;
-  try {
-    const response = await fetchImpl(descriptor.fetch.url, { method: "HEAD", redirect: "follow", headers: { "user-agent": "civic-pack-probe/1" } });
-    return response.ok ? probeValue(descriptor.fetch.probe, response.headers) : null;
-  } catch {
-    return null;
+/** The last day of the month `back` months before the previous one, as YYYYMMDD. */
+export const monthEnd = (now, back) => {
+  const date = new Date(now);
+  return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() - back, 0)).toISOString().slice(0, 10).replaceAll("-", "");
+};
+
+/** A source may name its files after the month they describe ({monthEnd}): the newest one that answers is taken. */
+async function ask(descriptor, fetchImpl, now) {
+  const dates = descriptor.fetch.url?.includes("{monthEnd}") ? [0, 1, 2].map(back => monthEnd(now, back)) : [undefined];
+  if (descriptor.fetch.kind !== "http") return { answer: null };
+  for (const date of dates) {
+    try {
+      const url = date ? descriptor.fetch.url.replace("{monthEnd}", date) : descriptor.fetch.url;
+      const response = await fetchImpl(url, { method: "HEAD", redirect: "follow", headers: { "user-agent": "civic-pack-probe/1" } });
+      if (response.ok) return { answer: probeValue(descriptor.fetch.probe, response.headers), date };
+    } catch {
+      return { answer: null };
+    }
   }
+  return { answer: null };
 }
 
 export async function probeAll({ sourcesDir, state, now, fetchImpl = fetch }) {
@@ -52,8 +64,9 @@ export async function probeAll({ sourcesDir, state, now, fetchImpl = fetch }) {
   const results = [];
   for (const file of files) {
     const descriptor = JSON.parse(readFileSync(join(sourcesDir, file), "utf8"));
-    const answer = await ask(descriptor, fetchImpl);
-    results.push(decide(descriptor, state[descriptor.country], answer === undefined ? null : answer, now));
+    const { answer, date } = await ask(descriptor, fetchImpl, now);
+    const verdict = decide(descriptor, state[descriptor.country], answer, now);
+    results.push(date ? { ...verdict, date } : verdict);
   }
   return results;
 }
