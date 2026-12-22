@@ -7,10 +7,15 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "license": "CC-BY-4.0",
   "redistribution": {
-    "evidence": "https://creativecommons.org/licenses/by/4.0/",
-    "verifiedOn": "2026-12-07"
+    "evidence": "https://geoportal.gov.cz/php/micka/record/basic/CZ-00025712-CUZK_SERIES-MD_RUIAN-CSV-ADR-OB",
+    "verifiedOn": "2026-12-22"
   },
-  "fetch": { "kind": "manual", "cadenceDays": 30 },
+  "fetch": {
+    "kind": "http",
+    "url": "https://vdp.cuzk.gov.cz/vymenny_format/csv/{monthEnd}_OB_ADR_csv.zip",
+    "probe": "last-modified",
+    "cadenceDays": 25
+  },
   "expiryMonths": 3,
   "format": { "kind": "adapter", "adapter": "ruian" }
 }

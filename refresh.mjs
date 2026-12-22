@@ -69,11 +69,15 @@ function catalog(change) {
   catch (error) { writeFileSync(path, before); put(path); throw error; }
 }
 
-function replaceAreas(entries, areas) {
+/** "all" offers every built area and drops the ones the source no longer has; a list offers only those. */
+function replaceAreas(entries, wanted) {
+  const all = wanted === "all";
+  const areas = all ? entries.map(entry => entry.areaCode) : wanted;
   const fresh = entries.filter(entry => areas.includes(entry.areaCode));
   if (fresh.length !== areas.length) throw new Error(`Catalog areas ${areas} were not all built`);
   return manifest => {
-    manifest.packs = [...manifest.packs.filter(pack => !fresh.some(entry => entry.country === pack.country && entry.areaCode === pack.areaCode)), ...fresh];
+    const gone = pack => fresh.some(entry => entry.country === pack.country && (all || entry.areaCode === pack.areaCode));
+    manifest.packs = [...manifest.packs.filter(pack => !gone(pack)), ...fresh];
   };
 }
 
@@ -173,14 +177,26 @@ function put(file) {
   }
 }
 
+/** The Czech register keeps the municipality-to-district table in a second archive. */
+async function hierarchy(url) {
+  const folder = mkdtempSync(join(tmpdir(), "hierarchy-"));
+  await download(url, folder, "hierarchy.zip");
+  execFileSync("unzip", ["-q", "-o", "-j", join(folder, "hierarchy.zip"), "strukturovane-CSV/vazby-cr.csv", "-d", folder]);
+  return join(folder, "vazby-cr.csv");
+}
+
 async function refresh(country, rule, verdict, previous, maxDrop) {
   const stamp = verdict.status === "renew" ? new Date() : new Date(verdict.probe);
-  const snapshot = (Number.isNaN(stamp.getTime()) ? new Date() : stamp).toISOString().slice(0, 10);
+  // A source that names its files after a date says it itself.
+  const dated = verdict.date?.replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3");
+  const snapshot = dated ?? (Number.isNaN(stamp.getTime()) ? new Date() : stamp).toISOString().slice(0, 10);
+  const named = url => url.replace("{date}", verdict.date);
   const source = mkdtempSync(join(tmpdir(), `${country}-source-`));
   const out = mkdtempSync(join(tmpdir(), `${country}-packs-`));
-  for (const url of rule.sources) await download(url, source);
+  for (const url of rule.sources) await download(named(url), source);
   const inputs = readdirSync(source).length === 1 && country !== "FR" ? join(source, readdirSync(source)[0]) : source;
-  generator(`--build-foreign-civic-packs=${country}`, `--foreign-source=${inputs}`, `--civic-pack-snapshot=${snapshot}`,
+  const extra = rule.hierarchy ? [`--ruian-hierarchy=${await hierarchy(named(rule.hierarchy))}`] : [];
+  generator(...extra, `--build-foreign-civic-packs=${country}`, `--foreign-source=${inputs}`, `--civic-pack-snapshot=${snapshot}`,
     `--civic-pack-area-names=generator/area-names/${country.toLowerCase()}.tsv`, `--civic-pack-out=${out}`);
   generator(`--verify-foreign-civic-packs=${out}`);
   const entries = read(join(out, `${country.toLowerCase()}.json`));

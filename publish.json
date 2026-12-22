@@ -1,5 +1,10 @@
 {
   "IT": { "maxCountDrop": 0.02 },
+  "CZ": {
+    "sources": ["https://vdp.cuzk.gov.cz/vymenny_format/csv/{date}_OB_ADR_csv.zip"],
+    "hierarchy": "https://vdp.cuzk.gov.cz/vymenny_format/csv/{date}_strukt_ADR.csv.zip",
+    "catalog": "all"
+  },
   "FR": {
     "sources": ["https://adresse.data.gouv.fr/data/ban/adresses/latest/csv/adresses-75.csv.gz"],
     "catalog": ["75"]
