@@ -52,6 +52,8 @@ async function ask(descriptor, fetchImpl, now) {
       const url = date ? descriptor.fetch.url.replace("{monthEnd}", date) : descriptor.fetch.url;
       const response = await fetchImpl(url, { method: "HEAD", redirect: "follow", headers: { "user-agent": "civic-pack-probe/1" } });
       if (response.ok) return { answer: probeValue(descriptor.fetch.probe, response.headers), date };
+      // Only 404 means "not out yet": on any other refusal an older month would replace the one that is held.
+      if (response.status !== 404) return { answer: null };
     } catch {
       return { answer: null };
     }

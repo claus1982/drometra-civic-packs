@@ -69,7 +69,7 @@ function catalog(change) {
   catch (error) { writeFileSync(path, before); put(path); throw error; }
 }
 
-/** "all" offers every built area and drops the ones the source no longer has; a list offers only those. */
+/** "all" offers every built area in place of the country's; a list offers only those. An area lost by the source stops the run before this. */
 function replaceAreas(entries, wanted) {
   const all = wanted === "all";
   const areas = all ? entries.map(entry => entry.areaCode) : wanted;
@@ -200,6 +200,8 @@ async function refresh(country, rule, verdict, previous, maxDrop) {
     `--civic-pack-area-names=generator/area-names/${country.toLowerCase()}.tsv`, `--civic-pack-out=${out}`);
   generator(`--verify-foreign-civic-packs=${out}`);
   const entries = read(join(out, `${country.toLowerCase()}.json`));
+  const lost = Object.keys(previous?.areas ?? {}).filter(area => !entries.some(entry => entry.areaCode === area));
+  if (lost.length) throw new Error(`${country} ${lost}: published last time, missing from this archive`);
   for (const entry of entries) {
     const before = previous?.areas?.[entry.areaCode];
     if (before && entry.accessCount < before * (1 - maxDrop))
