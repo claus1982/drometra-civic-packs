@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "country": "FR",
+  "tier": "official",
+  "dataset": "BAN",
+  "attribution": "Base Adresse Nationale (adresse.data.gouv.fr), Licence Ouverte / Open Licence 2.0 (Etalab); données reformatées.",
+  "licenseUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+  "license": "etalab-2.0",
+  "redistribution": { "evidence": "https://www.data.gouv.fr/datasets/base-adresse-nationale", "verifiedOn": "2026-12-22" },
+  "fetch": {
+    "kind": "http",
+    "url": "https://adresse.data.gouv.fr/data/ban/adresses/latest/csv/adresses-france.csv.gz",
+    "probe": "last-modified",
+    "cadenceDays": 30
+  },
+  "expiryMonths": 3,
+  "format": { "kind": "adapter", "adapter": "ban" }
+}

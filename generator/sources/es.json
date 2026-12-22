@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "country": "ES",
+  "tier": "official",
+  "dataset": "CartoCiudad",
+  "attribution": "CartoCiudad CC-BY 4.0 ign.es; datos reformateados.",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "license": "CC-BY-4.0",
+  "redistribution": {
+    "evidence": "https://creativecommons.org/licenses/by/4.0/",
+    "verifiedOn": "2026-12-07"
+  },
+  "fetch": { "kind": "manual", "cadenceDays": 90 },
+  "expiryMonths": 3,
+  "format": { "kind": "adapter", "adapter": "cartociudad" }
+}
