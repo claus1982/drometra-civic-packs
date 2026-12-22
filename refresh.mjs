@@ -96,10 +96,25 @@ function downloads() {
     files: Object.fromEntries(releases.flatMap(release => release.assets.map(asset => [`${release.tag_name}/${asset.name}`, asset.download_count]))) });
 }
 
+/** What updates itself and what does not, with the date of the data the internal catalog holds. */
+function status() {
+  const folder = mkdtempSync(join(tmpdir(), "status-"));
+  gh("release", "download", CATALOG_TAG, "--pattern", MANIFEST, "--dir", folder);
+  const packs = read(join(folder, MANIFEST)).packs.filter(pack => pack.country);
+  const rows = verdicts.map(({ country }) => {
+    const held = packs.filter(pack => pack.country === country);
+    const oldest = field => held.map(pack => pack[field]).sort()[0] ?? "-";
+    return `| ${country} | ${publish[country] ? "weekly, automatic" : "**manual**, does not update itself"} | ${oldest("sourceSnapshot")} | ${oldest("expiresAt")} |`;
+  });
+  writeFileSync("STATUS.md", ["# Internal catalog status", "", "| Country | Update | Data of | Valid until |", "| --- | --- | --- | --- |", ...rows, ""].join("\n"));
+}
+
 const publish = read("publish.json", {});
 const state = read("civic-source-state.json", {});
 const verdicts = await probeAll({ sourcesDir: "generator/sources", state, now: Date.now() });
 mkdirSync("generator", { recursive: true });
+// Annotations: every source's answer is readable on the run, listed in publish.json or not.
+for (const item of verdicts) console.log(`::notice title=source ${item.country}::${item.status}: ${item.reason}`);
 let failed = false;
 for (const [country, rule] of Object.entries(publish)) {
   const verdict = verdicts.find(item => item.country === country);
@@ -118,5 +133,6 @@ if (!dry) {
   state.lastRun = new Date().toISOString().slice(0, 10);
   save("civic-source-state.json", state);
   downloads();
+  status();
 }
 process.exitCode = failed ? 1 : 0;

@@ -24,6 +24,6 @@ jobs:
         run: |
           git config user.name "civic-refresh"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in civic-source-state.json downloads.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in civic-source-state.json downloads.json STATUS.md; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet || git commit -m "Refresh state and download counts"
           git push
