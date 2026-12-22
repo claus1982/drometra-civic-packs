@@ -44,10 +44,10 @@ function upload(tag, folder, entries) {
   }
 }
 
-/** Every built entry must be fresh enough to be worth publishing. */
+/** Every published entry must be fresh enough to be worth publishing. */
+const freshEnough = expiresAt => expiresAt > new Date(Date.now() + 21 * 86_400_000).toISOString().slice(0, 10);
 function requireValid(label, expiresAt) {
-  const soonest = new Date(Date.now() + 21 * 86_400_000).toISOString().slice(0, 10);
-  if (!(expiresAt > soonest)) throw new Error(`${label} would expire on ${expiresAt}: the source is too old`);
+  if (!freshEnough(expiresAt)) throw new Error(`${label} would expire on ${expiresAt}: the source is too old`);
 }
 
 /** Replacing a release file removes it first, so a copy of the old catalog is published before it is touched. */
@@ -94,8 +94,11 @@ function requireComplete(next, held, maxDrop) {
     const after = italian(next).find(pack => pack.areaType === before.areaType && pack.areaCode === before.areaCode);
     if (!after) {
       // A region with several provinces is offered by province: the old region pack goes when they are there.
-      if (before.areaType === "region" && italian(next).some(pack => pack.regionCode === before.regionCode)) continue;
-      throw new Error(`IT ${before.areaCode} is missing`);
+      const parts = before.areaType === "region" ? italian(next).filter(pack => pack.regionCode === before.regionCode) : [];
+      if (parts.length === 0) throw new Error(`IT ${before.areaCode} is missing`);
+      const total = parts.reduce((sum, pack) => sum + pack.accessCount, 0);
+      if (total < before.accessCount * (1 - maxDrop)) throw new Error(`IT region ${before.areaCode}: ${total} accesses in its provinces, ${before.accessCount} before`);
+      continue;
     }
     if (after.accessCount < before.accessCount * (1 - maxDrop))
       throw new Error(`IT ${before.areaCode}: ${after.accessCount} accesses, ${before.accessCount} before`);
@@ -140,12 +143,14 @@ async function italy(rule) {
   const maxDrop = rule.maxCountDrop ?? 0.02;
   const shared = await (await fetch(`${releases}/${PUBLIC_CATALOG}`, { signal: AbortSignal.timeout(60_000) })).json();
   const held = internalCatalog();
-  if (snapshotOf(shared) > snapshotOf(held)) {
+  // Public packs close to expiry are not imported: the register is asked and, when newer, built.
+  const usable = snapshotOf(shared) > snapshotOf(held) && freshEnough(shared.expiresAt);
+  if (usable) {
     if (dry) requireComplete(shared, held, maxDrop);
     else catalog(replaceItaly(shared, maxDrop));
     console.log(`::notice title=IT::data of ${snapshotOf(shared)} taken from the public catalog${dry ? " (dry run)" : ""}`);
   }
-  const current = [snapshotOf(shared), snapshotOf(held)].sort()[1];
+  const current = usable ? snapshotOf(shared) : snapshotOf(held);
   const register = await registerDate();
   console.log(`::notice title=source IT::${register > current ? "rebuild" : "current"}: register of ${register}, held ${current}`);
   // A dry run always builds, to prove that this runner can.
