@@ -20,3 +20,18 @@ Planned sources. Terms are checked again, and the exact attribution is fixed her
 
 Italian data (not distributed here) comes from ANNCSU, Agenzia delle Entrate and Istat, under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Generator
+
+`generator/` builds and verifies the packs from open address registers (.NET 11). One descriptor per country is in
+`generator/sources/`. `refresh.mjs` runs weekly and rebuilds what `publish.json` lists when its source changes.
+
+```
+dotnet build -c Release generator
+node refresh.mjs --dry-run
+```
+
+The pack format keeps the identifier `DRMCPACK`, which installed readers expect.
+
+**Licence.** The code is under the [Apache License 2.0](LICENSE). The data is not: every pack keeps the licence and
+attribution of its source. No support is guaranteed.

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "country": "NO",
+  "tier": "official",
+  "dataset": "Matrikkelen Adresse",
+  "attribution": "© Kartverket, Matrikkelen – Adresse, CC BY 4.0; data omformatert, koordinater konvertert til WGS84.",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "license": "CC-BY-4.0",
+  "redistribution": {
+    "evidence": "https://data.norge.no/en/datasets/8f1151bf-ad63-3e47-adbb-143f876776ee/matrikkelen-adresse",
+    "verifiedOn": "2026-12-22"
+  },
+  "fetch": {
+    "kind": "http",
+    "url": "https://nedlasting.geonorge.no/geonorge/Basisdata/MatrikkelenAdresse/CSV/Basisdata_0000_Norge_25833_MatrikkelenAdresse_CSV.zip",
+    "probe": "last-modified",
+    "cadenceDays": 30
+  },
+  "expiryMonths": 3,
+  "format": {
+    "kind": "delimited",
+    "delimiter": ";",
+    "archiveEntrySuffix": ".csv",
+    "crs": "EPSG:25833",
+    "box": [57.5, 81.0, 4.0, 34.0],
+    "columns": {
+      "id": "lokalid",
+      "street": "adressenavn",
+      "number": "nummer",
+      "exponent": "bokstav",
+      "municipalityCode": "kommunenummer",
+      "municipalityName": "kommunenavn",
+      "postal": "postnummer",
+      "x": "Øst",
+      "y": "Nord"
+    },
+    "areaPrefixLength": 2,
+    "regionIsArea": true,
+    "postalLength": 4,
+    "preciseWhen": { "column": "adressetype", "values": ["vegadresse"] }
+  }
+}

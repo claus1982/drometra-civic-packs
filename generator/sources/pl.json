@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "country": "PL",
+  "tier": "official",
+  "dataset": "PRG",
+  "attribution": "Źródło: GUGiK, Państwowy Rejestr Granic (punkty adresowe); dane przetworzone.",
+  "licenseUrl": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+  "license": "PL-open-data",
+  "redistribution": {
+    "evidence": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "verifiedOn": "2026-12-07"
+  },
+  "fetch": {
+    "kind": "http",
+    "url": "https://opendata.geoportal.gov.pl/prg/adresy/PunktyAdresowe/POLSKA.zip",
+    "probe": "last-modified",
+    "cadenceDays": 30
+  },
+  "expiryMonths": 3,
+  "format": { "kind": "adapter", "adapter": "prg" }
+}

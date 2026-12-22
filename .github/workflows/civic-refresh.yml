@@ -1,0 +1,29 @@
+name: civic-refresh
+on:
+  schedule: [{ cron: "17 4 * * 1" }]   # weekly; the probe decides whether anything is built
+  workflow_dispatch:
+    inputs:
+      dry_run: { description: "Build and verify only", type: boolean, default: true }
+permissions: { contents: write }
+concurrency: { group: civic-refresh, cancel-in-progress: false }   # one writer
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: "11.0.x" }
+      - run: dotnet build -c Release generator
+      - name: Refresh
+        run: node refresh.mjs ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Keep the state and the download counts (a commit also keeps the schedule alive)
+        if: ${{ always() && !inputs.dry_run }}
+        run: |
+          git config user.name "civic-refresh"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in civic-source-state.json downloads.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          git diff --cached --quiet || git commit -m "Refresh state and download counts"
+          git push

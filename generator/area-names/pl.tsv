@@ -1,0 +1,381 @@
+# Powiaty (TERYT, 4 digits) \t powiat or city with powiat rights \t województwo. Names from Wikidata (P1653) and PRG.
+0201	Powiat bolesławiecki	Dolnośląskie
+0202	Powiat dzierżoniowski	Dolnośląskie
+0203	Powiat głogowski	Dolnośląskie
+0204	Powiat górowski	Dolnośląskie
+0205	Powiat jaworski	Dolnośląskie
+0206	Powiat karkonoski	Dolnośląskie
+0207	Powiat kamiennogórski	Dolnośląskie
+0208	Powiat kłodzki	Dolnośląskie
+0209	Powiat legnicki	Dolnośląskie
+0210	Powiat lubański	Dolnośląskie
+0211	Powiat lubiński	Dolnośląskie
+0212	Powiat lwówecki	Dolnośląskie
+0213	Powiat milicki	Dolnośląskie
+0214	Powiat oleśnicki	Dolnośląskie
+0215	Powiat oławski	Dolnośląskie
+0216	Powiat polkowicki	Dolnośląskie
+0217	Powiat strzeliński	Dolnośląskie
+0218	Powiat średzki	Dolnośląskie
+0219	Powiat świdnicki	Dolnośląskie
+0220	Powiat trzebnicki	Dolnośląskie
+0221	Powiat wałbrzyski	Dolnośląskie
+0222	Powiat wołowski	Dolnośląskie
+0223	Powiat wrocławski	Dolnośląskie
+0224	Powiat ząbkowicki	Dolnośląskie
+0225	Powiat zgorzelecki	Dolnośląskie
+0226	Powiat złotoryjski	Dolnośląskie
+0261	Jelenia Góra	Dolnośląskie
+0262	Legnica	Dolnośląskie
+0264	Wrocław	Dolnośląskie
+0265	Wałbrzych	Dolnośląskie
+0401	Powiat aleksandrowski	Kujawsko-pomorskie
+0402	Powiat brodnicki	Kujawsko-pomorskie
+0403	Powiat bydgoski	Kujawsko-pomorskie
+0404	Powiat chełmiński	Kujawsko-pomorskie
+0405	Powiat golubsko-dobrzyński	Kujawsko-pomorskie
+0406	Powiat grudziądzki	Kujawsko-pomorskie
+0407	Powiat inowrocławski	Kujawsko-pomorskie
+0408	Powiat lipnowski	Kujawsko-pomorskie
+0409	Powiat mogileński	Kujawsko-pomorskie
+0410	Powiat nakielski	Kujawsko-pomorskie
+0411	Powiat radziejowski	Kujawsko-pomorskie
+0412	Powiat rypiński	Kujawsko-pomorskie
+0413	Powiat sępoleński	Kujawsko-pomorskie
+0414	Powiat świecki	Kujawsko-pomorskie
+0415	Powiat toruński	Kujawsko-pomorskie
+0416	Powiat tucholski	Kujawsko-pomorskie
+0417	Powiat wąbrzeski	Kujawsko-pomorskie
+0418	Powiat włocławski	Kujawsko-pomorskie
+0419	Powiat żniński	Kujawsko-pomorskie
+0461	Bydgoszcz	Kujawsko-pomorskie
+0462	Grudziądz	Kujawsko-pomorskie
+0463	Toruń	Kujawsko-pomorskie
+0464	Włocławek	Kujawsko-pomorskie
+0601	Powiat bialski	Lubelskie
+0602	Powiat biłgorajski	Lubelskie
+0603	Powiat chełmski	Lubelskie
+0604	Powiat hrubieszowski	Lubelskie
+0605	Powiat janowski	Lubelskie
+0606	Powiat krasnostawski	Lubelskie
+0607	Powiat kraśnicki	Lubelskie
+0608	Powiat lubartowski	Lubelskie
+0609	Powiat lubelski	Lubelskie
+0610	Powiat łęczyński	Lubelskie
+0611	Powiat łukowski	Lubelskie
+0612	Powiat opolski	Lubelskie
+0613	Powiat parczewski	Lubelskie
+0614	Powiat puławski	Lubelskie
+0615	Powiat radzyński	Lubelskie
+0616	Powiat rycki	Lubelskie
+0617	Powiat świdnicki	Lubelskie
+0618	Powiat tomaszowski	Lubelskie
+0619	Powiat włodawski	Lubelskie
+0620	Powiat zamojski	Lubelskie
+0661	Biała Podlaska	Lubelskie
+0662	Chełm	Lubelskie
+0663	Lublin	Lubelskie
+0664	Zamość	Lubelskie
+0801	Powiat gorzowski	Lubuskie
+0802	Powiat krośnieński	Lubuskie
+0803	Powiat międzyrzecki	Lubuskie
+0804	Powiat nowosolski	Lubuskie
+0805	Powiat słubicki	Lubuskie
+0806	Powiat strzelecko-drezdenecki	Lubuskie
+0807	Powiat sulęciński	Lubuskie
+0808	Powiat świebodziński	Lubuskie
+0809	Powiat zielonogórski	Lubuskie
+0810	Powiat żagański	Lubuskie
+0811	Powiat żarski	Lubuskie
+0812	Powiat wschowski	Lubuskie
+0861	Gorzów Wielkopolski	Lubuskie
+0862	Zielona Góra	Lubuskie
+1001	Powiat bełchatowski	Łódzkie
+1002	Powiat kutnowski	Łódzkie
+1003	Powiat łaski	Łódzkie
+1004	Powiat łęczycki	Łódzkie
+1005	Powiat łowicki	Łódzkie
+1006	Powiat łódzki wschodni	Łódzkie
+1007	Powiat opoczyński	Łódzkie
+1008	Powiat pabianicki	Łódzkie
+1009	Powiat pajęczański	Łódzkie
+1010	Powiat piotrkowski	Łódzkie
+1011	Powiat poddębicki	Łódzkie
+1012	Powiat radomszczański	Łódzkie
+1013	Powiat rawski	Łódzkie
+1014	Powiat sieradzki	Łódzkie
+1015	Powiat skierniewicki	Łódzkie
+1016	Powiat tomaszowski	Łódzkie
+1017	Powiat wieluński	Łódzkie
+1018	Powiat wieruszowski	Łódzkie
+1019	Powiat zduńskowolski	Łódzkie
+1020	Powiat zgierski	Łódzkie
+1021	Powiat brzeziński	Łódzkie
+1061	Łódź	Łódzkie
+1062	Piotrków Trybunalski	Łódzkie
+1063	Skierniewice	Łódzkie
+1201	Powiat bocheński	Małopolskie
+1202	Powiat brzeski	Małopolskie
+1203	Powiat chrzanowski	Małopolskie
+1204	Powiat dąbrowski	Małopolskie
+1205	Powiat gorlicki	Małopolskie
+1206	Powiat krakowski	Małopolskie
+1207	Powiat limanowski	Małopolskie
+1208	Powiat miechowski	Małopolskie
+1209	Powiat myślenicki	Małopolskie
+1210	Powiat nowosądecki	Małopolskie
+1211	Powiat nowotarski	Małopolskie
+1212	Powiat olkuski	Małopolskie
+1213	Powiat oświęcimski	Małopolskie
+1214	Powiat proszowicki	Małopolskie
+1215	Powiat suski	Małopolskie
+1216	Powiat tarnowski	Małopolskie
+1217	Powiat tatrzański	Małopolskie
+1218	Powiat wadowicki	Małopolskie
+1219	Powiat wielicki	Małopolskie
+1261	Kraków	Małopolskie
+1262	Nowy Sącz	Małopolskie
+1263	Tarnów	Małopolskie
+1401	Powiat białobrzeski	Mazowieckie
+1402	Powiat ciechanowski	Mazowieckie
+1403	Powiat garwoliński	Mazowieckie
+1404	Powiat gostyniński	Mazowieckie
+1405	Powiat grodziski	Mazowieckie
+1406	Powiat grójecki	Mazowieckie
+1407	Powiat kozienicki	Mazowieckie
+1408	Powiat legionowski	Mazowieckie
+1409	Powiat lipski	Mazowieckie
+1410	Powiat łosicki	Mazowieckie
+1411	Powiat makowski	Mazowieckie
+1412	Powiat miński	Mazowieckie
+1413	Powiat mławski	Mazowieckie
+1414	Powiat nowodworski	Mazowieckie
+1415	Powiat ostrołęcki	Mazowieckie
+1416	Powiat ostrowski	Mazowieckie
+1417	Powiat otwocki	Mazowieckie
+1418	Powiat piaseczyński	Mazowieckie
+1419	Powiat płocki	Mazowieckie
+1420	Powiat płoński	Mazowieckie
+1421	Powiat pruszkowski	Mazowieckie
+1422	Powiat przasnyski	Mazowieckie
+1423	Powiat przysuski	Mazowieckie
+1424	Powiat pułtuski	Mazowieckie
+1425	Powiat radomski	Mazowieckie
+1426	Powiat siedlecki	Mazowieckie
+1427	Powiat sierpecki	Mazowieckie
+1428	Powiat sochaczewski	Mazowieckie
+1429	Powiat sokołowski	Mazowieckie
+1430	Powiat szydłowiecki	Mazowieckie
+1432	Powiat warszawski zachodni	Mazowieckie
+1433	Powiat węgrowski	Mazowieckie
+1434	Powiat wołomiński	Mazowieckie
+1435	Powiat wyszkowski	Mazowieckie
+1436	Powiat zwoleński	Mazowieckie
+1437	Powiat żuromiński	Mazowieckie
+1438	Powiat żyrardowski	Mazowieckie
+1461	Ostrołęka	Mazowieckie
+1462	Płock	Mazowieckie
+1463	Radom	Mazowieckie
+1464	Siedlce	Mazowieckie
+1465	Warszawa	Mazowieckie
+1601	Powiat brzeski	Opolskie
+1602	Powiat głubczycki	Opolskie
+1603	Powiat kędzierzyńsko-kozielski	Opolskie
+1604	Powiat kluczborski	Opolskie
+1605	Powiat krapkowicki	Opolskie
+1606	Powiat namysłowski	Opolskie
+1607	Powiat nyski	Opolskie
+1608	Powiat oleski	Opolskie
+1609	Powiat opolski	Opolskie
+1610	Powiat prudnicki	Opolskie
+1611	Powiat strzelecki	Opolskie
+1661	Opole	Opolskie
+1801	Powiat bieszczadzki	Podkarpackie
+1802	Powiat brzozowski	Podkarpackie
+1803	Powiat dębicki	Podkarpackie
+1804	Powiat jarosławski	Podkarpackie
+1805	Powiat jasielski	Podkarpackie
+1806	Powiat kolbuszowski	Podkarpackie
+1807	Powiat krośnieński	Podkarpackie
+1808	Powiat leżajski	Podkarpackie
+1809	Powiat lubaczowski	Podkarpackie
+1810	Powiat łańcucki	Podkarpackie
+1811	Powiat mielecki	Podkarpackie
+1812	Powiat niżański	Podkarpackie
+1813	Powiat przemyski	Podkarpackie
+1814	Powiat przeworski	Podkarpackie
+1815	Powiat ropczycko-sędziszowski	Podkarpackie
+1816	Powiat rzeszowski	Podkarpackie
+1817	Powiat sanocki	Podkarpackie
+1818	Powiat stalowowolski	Podkarpackie
+1819	Powiat strzyżowski	Podkarpackie
+1820	Powiat tarnobrzeski	Podkarpackie
+1821	Powiat leski	Podkarpackie
+1861	Krosno	Podkarpackie
+1862	Przemyśl	Podkarpackie
+1863	Rzeszów	Podkarpackie
+1864	Tarnobrzeg	Podkarpackie
+2001	Powiat augustowski	Podlaskie
+2002	Powiat białostocki	Podlaskie
+2003	Powiat bielski	Podlaskie
+2004	Powiat grajewski	Podlaskie
+2005	Powiat hajnowski	Podlaskie
+2006	Powiat kolneński	Podlaskie
+2007	Powiat łomżyński	Podlaskie
+2008	Powiat moniecki	Podlaskie
+2009	Powiat sejneński	Podlaskie
+2010	Powiat siemiatycki	Podlaskie
+2011	Powiat sokólski	Podlaskie
+2012	Powiat suwalski	Podlaskie
+2013	Powiat wysokomazowiecki	Podlaskie
+2014	Powiat zambrowski	Podlaskie
+2061	Białystok	Podlaskie
+2062	Łomża	Podlaskie
+2063	Suwałki	Podlaskie
+2201	Powiat bytowski	Pomorskie
+2202	Powiat chojnicki	Pomorskie
+2203	Powiat człuchowski	Pomorskie
+2204	Powiat gdański	Pomorskie
+2205	Powiat kartuski	Pomorskie
+2206	Powiat kościerski	Pomorskie
+2207	Powiat kwidzyński	Pomorskie
+2208	Powiat lęborski	Pomorskie
+2209	Powiat malborski	Pomorskie
+2210	Powiat nowodworski	Pomorskie
+2211	Powiat pucki	Pomorskie
+2212	Powiat słupski	Pomorskie
+2213	Powiat starogardzki	Pomorskie
+2214	Powiat tczewski	Pomorskie
+2215	Powiat wejherowski	Pomorskie
+2216	Powiat sztumski	Pomorskie
+2261	Gdańsk	Pomorskie
+2262	Gdynia	Pomorskie
+2263	Słupsk	Pomorskie
+2264	Sopot	Pomorskie
+2401	Powiat będziński	Śląskie
+2402	Powiat bielski	Śląskie
+2403	Powiat cieszyński	Śląskie
+2404	Powiat częstochowski	Śląskie
+2405	Powiat gliwicki	Śląskie
+2406	Powiat kłobucki	Śląskie
+2407	Powiat lubliniecki	Śląskie
+2408	Powiat mikołowski	Śląskie
+2409	Powiat myszkowski	Śląskie
+2410	Powiat pszczyński	Śląskie
+2411	Powiat raciborski	Śląskie
+2412	Powiat rybnicki	Śląskie
+2413	Powiat tarnogórski	Śląskie
+2414	Powiat bieruńsko-lędziński	Śląskie
+2415	Powiat wodzisławski	Śląskie
+2416	Powiat zawierciański	Śląskie
+2417	Powiat żywiecki	Śląskie
+2461	Bielsko-Biała	Śląskie
+2462	Bytom	Śląskie
+2463	Chorzów	Śląskie
+2464	Częstochowa	Śląskie
+2465	Dąbrowa Górnicza	Śląskie
+2466	Gliwice	Śląskie
+2467	Jastrzębie-Zdrój	Śląskie
+2468	Jaworzno	Śląskie
+2469	Katowice	Śląskie
+2470	Mysłowice	Śląskie
+2471	Piekary Śląskie	Śląskie
+2472	Ruda Śląska	Śląskie
+2473	Rybnik	Śląskie
+2474	Siemianowice Śląskie	Śląskie
+2475	Sosnowiec	Śląskie
+2476	Świętochłowice	Śląskie
+2477	Tychy	Śląskie
+2478	Zabrze	Śląskie
+2479	Żory	Śląskie
+2601	Powiat buski	Świętokrzyskie
+2602	Powiat jędrzejowski	Świętokrzyskie
+2603	Powiat kazimierski	Świętokrzyskie
+2604	Powiat kielecki	Świętokrzyskie
+2605	Powiat konecki	Świętokrzyskie
+2606	Powiat opatowski	Świętokrzyskie
+2607	Powiat ostrowiecki	Świętokrzyskie
+2608	Powiat pińczowski	Świętokrzyskie
+2609	Powiat sandomierski	Świętokrzyskie
+2610	Powiat skarżyski	Świętokrzyskie
+2611	Powiat starachowicki	Świętokrzyskie
+2612	Powiat staszowski	Świętokrzyskie
+2613	Powiat włoszczowski	Świętokrzyskie
+2661	Kielce	Świętokrzyskie
+2801	Powiat bartoszycki	Warmińsko-mazurskie
+2802	Powiat braniewski	Warmińsko-mazurskie
+2803	Powiat działdowski	Warmińsko-mazurskie
+2804	Powiat elbląski	Warmińsko-mazurskie
+2805	Powiat ełcki	Warmińsko-mazurskie
+2806	Powiat giżycki	Warmińsko-mazurskie
+2807	Powiat iławski	Warmińsko-mazurskie
+2808	Powiat kętrzyński	Warmińsko-mazurskie
+2809	Powiat lidzbarski	Warmińsko-mazurskie
+2810	Powiat mrągowski	Warmińsko-mazurskie
+2811	Powiat nidzicki	Warmińsko-mazurskie
+2812	Powiat nowomiejski	Warmińsko-mazurskie
+2813	Powiat olecki	Warmińsko-mazurskie
+2814	Powiat olsztyński	Warmińsko-mazurskie
+2815	Powiat ostródzki	Warmińsko-mazurskie
+2816	Powiat piski	Warmińsko-mazurskie
+2817	Powiat szczycieński	Warmińsko-mazurskie
+2818	Powiat gołdapski	Warmińsko-mazurskie
+2819	Powiat węgorzewski	Warmińsko-mazurskie
+2861	Elbląg	Warmińsko-mazurskie
+2862	Olsztyn	Warmińsko-mazurskie
+3001	Powiat chodzieski	Wielkopolskie
+3002	Powiat czarnkowsko-trzcianecki	Wielkopolskie
+3003	Powiat gnieźnieński	Wielkopolskie
+3004	Powiat gostyński	Wielkopolskie
+3005	Powiat grodziski	Wielkopolskie
+3006	Powiat jarociński	Wielkopolskie
+3007	Powiat kaliski	Wielkopolskie
+3008	Powiat kępiński	Wielkopolskie
+3009	Powiat kolski	Wielkopolskie
+3010	Powiat koniński	Wielkopolskie
+3011	Powiat kościański	Wielkopolskie
+3012	Powiat krotoszyński	Wielkopolskie
+3013	Powiat leszczyński	Wielkopolskie
+3014	Powiat międzychodzki	Wielkopolskie
+3015	Powiat nowotomyski	Wielkopolskie
+3016	Powiat obornicki	Wielkopolskie
+3017	Powiat ostrowski	Wielkopolskie
+3018	Powiat ostrzeszowski	Wielkopolskie
+3019	Powiat pilski	Wielkopolskie
+3020	Powiat pleszewski	Wielkopolskie
+3021	Powiat poznański	Wielkopolskie
+3022	Powiat rawicki	Wielkopolskie
+3023	Powiat słupecki	Wielkopolskie
+3024	Powiat szamotulski	Wielkopolskie
+3025	Powiat średzki	Wielkopolskie
+3026	Powiat śremski	Wielkopolskie
+3027	Powiat turecki	Wielkopolskie
+3028	Powiat wągrowiecki	Wielkopolskie
+3029	Powiat wolsztyński	Wielkopolskie
+3030	Powiat wrzesiński	Wielkopolskie
+3031	Powiat złotowski	Wielkopolskie
+3061	Kalisz	Wielkopolskie
+3062	Konin	Wielkopolskie
+3063	Leszno	Wielkopolskie
+3064	Poznań	Wielkopolskie
+3201	Powiat białogardzki	Zachodniopomorskie
+3202	Powiat choszczeński	Zachodniopomorskie
+3203	Powiat drawski	Zachodniopomorskie
+3204	Powiat goleniowski	Zachodniopomorskie
+3205	Powiat gryficki	Zachodniopomorskie
+3206	Powiat gryfiński	Zachodniopomorskie
+3207	Powiat kamieński	Zachodniopomorskie
+3208	Powiat kołobrzeski	Zachodniopomorskie
+3209	Powiat koszaliński	Zachodniopomorskie
+3210	Powiat myśliborski	Zachodniopomorskie
+3211	Powiat policki	Zachodniopomorskie
+3212	Powiat pyrzycki	Zachodniopomorskie
+3213	Powiat sławieński	Zachodniopomorskie
+3214	Powiat stargardzki	Zachodniopomorskie
+3215	Powiat szczecinecki	Zachodniopomorskie
+3216	Powiat świdwiński	Zachodniopomorskie
+3217	Powiat wałecki	Zachodniopomorskie
+3218	Powiat łobeski	Zachodniopomorskie
+3261	Koszalin	Zachodniopomorskie
+3262	Szczecin	Zachodniopomorskie
+3263	Świnoujście	Zachodniopomorskie
