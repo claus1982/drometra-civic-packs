@@ -24,7 +24,8 @@ Italian data (not distributed here) comes from ANNCSU, Agenzia delle Entrate and
 ## Generator
 
 `generator/` builds and verifies the packs from open address registers (.NET 11). One descriptor per country is in
-`generator/sources/`. `refresh.mjs` runs weekly and rebuilds what `publish.json` lists when its source changes.
+`generator/sources/`; Italy (ANNCSU) has its own reader. `refresh.mjs` runs weekly and rebuilds what `publish.json`
+lists when its source changes. It writes only the internal catalog.
 
 ```
 dotnet build -c Release generator
