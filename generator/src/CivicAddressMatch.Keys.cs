@@ -37,6 +37,10 @@ public static partial class CivicAddressMatch
 
     private static readonly Regex BisNumber = new(@"\A([0-9]{1,4})(?:\s*/\s*|\s*)bis\z", RegexOptions.Compiled);
 
+    private static readonly Regex HouseNumber = new(@"\A[0-9]{1,4}(?:[a-z]|/[0-9]{1,3}|/?bis)?\z", RegexOptions.Compiled);
+
+    public static bool IsCivicNumber(string normalized) => HouseNumber.IsMatch(normalized);
+
     public static string NormalizeCivicNumber(string? value) => BisNumber.Replace(Normalize(DecimalDigits(value ?? "")), "$1/bis");
 
     internal static string DecimalDigits(string text)

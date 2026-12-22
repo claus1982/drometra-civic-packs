@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 // Periodic refresh of the published packs: ask each source whether it changed, rebuild and verify the countries listed in
 // publish.json, upload the new objects and then point the INTERNAL catalog at them. A failure leaves the catalog as it was.
+// Italy (ANNCSU) takes the packs of the public 'catalog' release when they are current, and builds them only when the
+// register is newer. The public 'catalog' release is read here, never written.
 //   node refresh.mjs [--dry-run]     (--dry-run builds and verifies, publishes nothing and keeps no state)
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { createWriteStream, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
@@ -13,31 +16,42 @@ import { probeAll } from "./generator/probe.mjs";
 const CATALOG_TAG = "catalog-internal";
 const MANIFEST = "manifest-v2.json";
 const PREVIOUS = "manifest-v2.previous.json";
+const PUBLIC_CATALOG = "catalog/manifest-v2.json";
+const ANNCSU = "https://anncsu.open.agenziaentrate.gov.it/age-inspire/opendata/anncsu/getds.php?INDIR_";
+const ANNCSU_REGIONS = "PIEM VALL LOMB TREN VENE FRIU LIGU EMIL TOSC UMBR MARC LAZI ABRU MOLI CAMP PUGL BASI CALA SICI SARD".split(" ");
 const dry = process.argv.includes("--dry-run");
 const read = (path, fallback) => (existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : fallback);
-const save = (path, value) => writeFileSync(path, JSON.stringify(value, null, 2) + "\n");
+function save(path, value) { writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`); }
 const gh = (...args) => execFileSync("gh", args, { encoding: "utf8" });
 const generator = (...args) => execFileSync("dotnet", ["generator/bin/Release/net11.0/CivicPackGenerator.dll", ...args], { stdio: "inherit" });
 
-async function download(url, folder) {
-  const response = await fetch(url, { headers: { "user-agent": "civic-pack-refresh/1" } });
+async function download(url, folder, name = basename(new URL(url).pathname)) {
+  const response = await fetch(url, { headers: { "user-agent": "civic-pack-refresh/1" }, signal: AbortSignal.timeout(15 * 60_000) });
   if (!response.ok) throw new Error(`${url} answered ${response.status}`);
-  await pipeline(Readable.fromWeb(response.body), createWriteStream(join(folder, basename(new URL(url).pathname))));
+  await pipeline(Readable.fromWeb(response.body), createWriteStream(join(folder, name)));
 }
 
-function upload(tag, folder, objects) {
+/** A published object is never replaced: catalogs already name its bytes. Only a half-finished upload is sent again. */
+function upload(tag, folder, entries) {
   try { gh("release", "view", tag); }
   catch { gh("release", "create", tag, "--prerelease", "--title", tag, "--notes", "Civic packs. Licence and attribution of the source are in the catalog."); }
   const assets = JSON.parse(gh("release", "view", tag, "--json", "assets")).assets;
-  for (const object of objects) {
-    // Skip only a complete file: a half-finished upload is replaced.
-    const there = assets.find(asset => asset.name === object);
-    if (there?.state !== "uploaded" || there.size !== statSync(join(folder, object)).size) gh("release", "upload", tag, join(folder, object), "--clobber");
+  for (const { objectPath, downloadBytes, sha256Download } of entries) {
+    const there = assets.find(asset => asset.name === objectPath);
+    if (there?.state !== "uploaded") gh("release", "upload", tag, join(folder, objectPath), "--clobber");
+    else if (there.size !== downloadBytes || (there.digest && there.digest !== `sha256:${sha256Download}`))
+      throw new Error(`${tag}/${objectPath} is already published with other bytes`);
   }
 }
 
+/** Every built entry must be fresh enough to be worth publishing. */
+function requireValid(label, expiresAt) {
+  const soonest = new Date(Date.now() + 21 * 86_400_000).toISOString().slice(0, 10);
+  if (!(expiresAt > soonest)) throw new Error(`${label} would expire on ${expiresAt}: the source is too old`);
+}
+
 /** Replacing a release file removes it first, so a copy of the old catalog is published before it is touched. */
-function catalog(entries, areas) {
+function catalog(change) {
   const folder = mkdtempSync(join(tmpdir(), "catalog-"));
   const path = join(folder, MANIFEST);
   const copy = join(folder, PREVIOUS);
@@ -48,13 +62,103 @@ function catalog(entries, areas) {
   writeFileSync(copy, before);
   if (published) put(copy);
   const manifest = JSON.parse(before);
-  const fresh = entries.filter(entry => areas.includes(entry.areaCode));
-  if (fresh.length !== areas.length) throw new Error(`Catalog areas ${areas} were not all built`);
-  manifest.packs = [...manifest.packs.filter(pack => !fresh.some(entry => entry.country === pack.country && entry.areaCode === pack.areaCode)), ...fresh];
+  change(manifest);
   manifest.publishedAt = new Date().toISOString().replace(/\.\d+Z$/, "Z");
   save(path, manifest);
   try { put(path); }
   catch (error) { writeFileSync(path, before); put(path); throw error; }
+}
+
+function replaceAreas(entries, areas) {
+  const fresh = entries.filter(entry => areas.includes(entry.areaCode));
+  if (fresh.length !== areas.length) throw new Error(`Catalog areas ${areas} were not all built`);
+  return manifest => {
+    manifest.packs = [...manifest.packs.filter(pack => !fresh.some(entry => entry.country === pack.country && entry.areaCode === pack.areaCode)), ...fresh];
+  };
+}
+
+const italian = manifest => manifest.packs.filter(pack => !pack.country);
+const snapshotOf = manifest => italian(manifest).map(pack => pack.sourceSnapshot).sort()[0] ?? "";
+
+function internalCatalog() {
+  const folder = mkdtempSync(join(tmpdir(), "internal-"));
+  // A run that died between removing and uploading left only the copy.
+  try { gh("release", "download", CATALOG_TAG, "--pattern", MANIFEST, "--dir", folder); }
+  catch { gh("release", "download", CATALOG_TAG, "--pattern", PREVIOUS, "--dir", folder); }
+  return read(join(folder, MANIFEST), undefined) ?? read(join(folder, PREVIOUS));
+}
+
+/** No Italian area may disappear or lose more accesses than the rule allows. */
+function requireComplete(next, held, maxDrop) {
+  for (const before of italian(held)) {
+    const after = italian(next).find(pack => pack.areaType === before.areaType && pack.areaCode === before.areaCode);
+    if (!after) {
+      // A region with several provinces is offered by province: the old region pack goes when they are there.
+      if (before.areaType === "region" && italian(next).some(pack => pack.regionCode === before.regionCode)) continue;
+      throw new Error(`IT ${before.areaCode} is missing`);
+    }
+    if (after.accessCount < before.accessCount * (1 - maxDrop))
+      throw new Error(`IT ${before.areaCode}: ${after.accessCount} accesses, ${before.accessCount} before`);
+  }
+}
+
+function replaceItaly(next, maxDrop) {
+  return manifest => {
+    requireComplete(next, manifest, maxDrop);
+    requireValid("IT", next.expiresAt);
+    manifest.packs = [...italian(next), ...manifest.packs.filter(pack => pack.country)];
+    if (next.municipalities) manifest.municipalities = next.municipalities;
+    for (const field of ["expiresAt", "sourceDataset", "attribution", "licenseUrl"]) manifest[field] = next[field];
+  };
+}
+
+/** The date of the register is the name of the file inside the archive: the first bytes are enough. */
+async function registerDate() {
+  const response = await fetch(`${ANNCSU}VALL`, { headers: { "user-agent": "civic-pack-refresh/1", range: "bytes=0-255" }, signal: AbortSignal.timeout(60_000) });
+  if (!response.ok) throw new Error(`ANNCSU answered ${response.status}`);
+  const found = Buffer.from(await response.arrayBuffer()).toString("latin1").match(/INDIR_[A-Z]{4}_(\d{4})(\d{2})(\d{2})\.csv/);
+  if (!found) throw new Error("ANNCSU did not send a register archive");
+  return found.slice(1).join("-");
+}
+
+async function buildItaly() {
+  const source = mkdtempSync(join(tmpdir(), "it-source-"));
+  const out = mkdtempSync(join(tmpdir(), "it-packs-"));
+  for (const region of ANNCSU_REGIONS) await download(`${ANNCSU}${region}`, source, `${region}.zip`);
+  generator(...ANNCSU_REGIONS.map(region => `--build-civic-pack=${join(source, `${region}.zip`)}`), `--civic-pack-out=${out}`, "--civic-pack-province-catalog");
+  const built = read(join(out, MANIFEST));
+  for (const pack of built.packs) {
+    const bytes = readFileSync(join(out, pack.objectPath));
+    if (createHash("sha256").update(bytes).digest("hex") !== pack.sha256Download) throw new Error(`${pack.objectPath} does not match its entry`);
+    pack.releaseTag = `it-${snapshotOf(built)}`;
+  }
+  return { built, out };
+}
+
+/** Returns the date of the Italian data the internal catalog holds after this step. */
+async function italy(rule) {
+  const maxDrop = rule.maxCountDrop ?? 0.02;
+  const shared = await (await fetch(`${releases}/${PUBLIC_CATALOG}`, { signal: AbortSignal.timeout(60_000) })).json();
+  const held = internalCatalog();
+  if (snapshotOf(shared) > snapshotOf(held)) {
+    if (dry) requireComplete(shared, held, maxDrop);
+    else catalog(replaceItaly(shared, maxDrop));
+    console.log(`::notice title=IT::data of ${snapshotOf(shared)} taken from the public catalog${dry ? " (dry run)" : ""}`);
+  }
+  const current = [snapshotOf(shared), snapshotOf(held)].sort()[1];
+  const register = await registerDate();
+  console.log(`::notice title=source IT::${register > current ? "rebuild" : "current"}: register of ${register}, held ${current}`);
+  // A dry run always builds, to prove that this runner can.
+  if (register <= current && !dry) return current;
+  const { built, out } = await buildItaly();
+  requireComplete(built, shared, maxDrop);
+  requireValid("IT", built.expiresAt);
+  const same = italian(built).filter(pack => italian(shared).some(other => other.sha256Installed === pack.sha256Installed)).length;
+  console.log(`::notice title=IT build::${built.packs.length} packs of ${snapshotOf(built)}, ${same} identical to the public catalog`);
+  if (dry) return current;
+  upload(`it-${snapshotOf(built)}`, out, built.packs);
+  catalog(replaceItaly(built, maxDrop));
+  return snapshotOf(built);
 }
 
 function put(file) {
@@ -80,9 +184,10 @@ async function refresh(country, rule, verdict, previous, maxDrop) {
     if (before && entry.accessCount < before * (1 - maxDrop))
       throw new Error(`${country} ${entry.areaCode}: ${entry.accessCount} accesses, ${before} last time`);
   }
+  for (const entry of entries) requireValid(`${country} ${entry.areaCode}`, entry.expiresAt);
   if (!dry) {
-    upload(`${country.toLowerCase()}-${snapshot}`, out, entries.map(entry => entry.objectPath));
-    catalog(entries, rule.catalog);
+    upload(`${country.toLowerCase()}-${snapshot}`, out, entries);
+    catalog(replaceAreas(entries, rule.catalog));
   }
   console.log(`${country}: ${entries.length} packs of ${snapshot}${dry ? " (dry run, nothing published)" : ""}`);
   return { probe: verdict.probe, snapshot, builtAt: new Date().toISOString().slice(0, 10), expiresAt: entries[0].expiresAt,
@@ -98,25 +203,32 @@ function downloads() {
 
 /** What updates itself and what does not, with the date of the data the internal catalog holds. */
 function status() {
-  const folder = mkdtempSync(join(tmpdir(), "status-"));
-  gh("release", "download", CATALOG_TAG, "--pattern", MANIFEST, "--dir", folder);
-  const packs = read(join(folder, MANIFEST)).packs.filter(pack => pack.country);
-  const rows = verdicts.map(({ country }) => {
-    const held = packs.filter(pack => pack.country === country);
-    const oldest = field => held.map(pack => pack[field]).sort()[0] ?? "-";
+  const manifest = internalCatalog();
+  const rows = [...new Set(["IT", ...verdicts.map(item => item.country)])].map(country => {
+    const held = country === "IT" ? italian(manifest) : manifest.packs.filter(pack => pack.country === country);
+    // The Italian entries carry no expiry of their own: the catalog's is theirs.
+    const oldest = field => held.map(pack => pack[field] ?? manifest[field]).sort()[0] ?? "-";
     return `| ${country} | ${publish[country] ? "weekly, automatic" : "**manual**, does not update itself"} | ${oldest("sourceSnapshot")} | ${oldest("expiresAt")} |`;
   });
   writeFileSync("STATUS.md", ["# Internal catalog status", "", "| Country | Update | Data of | Valid until |", "| --- | --- | --- | --- |", ...rows, ""].join("\n"));
 }
 
 const publish = read("publish.json", {});
+const releases = `https://github.com/${process.env.GITHUB_REPOSITORY ?? "claus1982/drometra-civic-packs"}/releases/download`;
 const state = read("civic-source-state.json", {});
 const verdicts = await probeAll({ sourcesDir: "generator/sources", state, now: Date.now() });
 mkdirSync("generator", { recursive: true });
 // Annotations: every source's answer is readable on the run, listed in publish.json or not.
 for (const item of verdicts) console.log(`::notice title=source ${item.country}::${item.status}: ${item.reason}`);
 let failed = false;
-for (const [country, rule] of Object.entries(publish)) {
+if (publish.IT) {
+  try { state.IT = { snapshot: await italy(publish.IT) }; }
+  catch (error) {
+    failed = true;
+    console.log(`::error title=IT::${error.message}`);
+  }
+}
+for (const [country, rule] of Object.entries(publish).filter(([country]) => country !== "IT")) {
   const verdict = verdicts.find(item => item.country === country);
   console.log(`${country}: ${verdict?.status ?? "unknown"} (${verdict?.reason ?? "no descriptor"})`);
   if (verdict?.status === "current" || verdict?.status === "wait") continue;
@@ -126,7 +238,7 @@ for (const [country, rule] of Object.entries(publish)) {
     state[country] = await refresh(country, rule, verdict, state[country], descriptor.fetch.maxCountDrop ?? 0.05);
   } catch (error) {
     failed = true;
-    console.error(`${country} FAILED: ${error.message}`);
+    console.log(`::error title=${country}::${error.message}`);
   }
 }
 if (!dry) {
