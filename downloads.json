@@ -154,7 +154,7 @@
     "it-2026-12-01/civic-fr-20261201-32bdd27cf5c8f072.pack.dbr": 0,
     "it-2026-12-01/civic-fr-20261201-f92de556effc77c6.pack.dbr": 2,
     "it-2026-12-01/civic-ge-20261201-27409a175ee18f35.pack.dbr": 1,
-    "it-2026-12-01/civic-ge-20261201-bfb369042314af6b.pack.dbr": 0,
+    "it-2026-12-01/civic-ge-20261201-bfb369042314af6b.pack.dbr": 1,
     "it-2026-12-01/civic-go-20261201-5f190be5e1c4319d.pack.dbr": 0,
     "it-2026-12-01/civic-go-20261201-7301253e83e96f57.pack.dbr": 1,
     "it-2026-12-01/civic-gr-20261201-bf902ada69c15755.pack.dbr": 1,
@@ -304,7 +304,7 @@
     "catalog-internal/civic-ri-20261102-5e75bc95d91b134f.pack.dbr": 9,
     "catalog-internal/civic-rm-20261102-b3bccce8f4f94e24.pack.dbr": 10,
     "catalog-internal/civic-vt-20261102-7381be9666461b0b.pack.dbr": 9,
-    "catalog-internal/manifest-v2.json": 0,
+    "catalog-internal/manifest-v2.json": 2,
     "catalog-internal/manifest-v2.previous.json": 0,
     "catalog-internal/municipalities-it-20261206-9d2b7b03fae2d89d.tsv.gz": 15
   }
