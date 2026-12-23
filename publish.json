@@ -1,5 +1,5 @@
 {
-  "IT": { "maxCountDrop": 0.02 },
+  "IT": { "maxCountDrop": 0.02, "public": true },
   "CZ": {
     "sources": ["https://vdp.cuzk.gov.cz/vymenny_format/csv/{date}_OB_ADR_csv.zip"],
     "hierarchy": "https://vdp.cuzk.gov.cz/vymenny_format/csv/{date}_strukt_ADR.csv.zip",

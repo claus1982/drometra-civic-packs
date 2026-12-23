@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Periodic refresh of the published packs: ask each source whether it changed, rebuild and verify the countries listed in
 // publish.json, upload the new objects and then point the INTERNAL catalog at them. A failure leaves the catalog as it was.
-// Italy (ANNCSU) takes the packs of the public 'catalog' release when they are current, and builds them only when the
-// register is newer. The public 'catalog' release is read here, never written.
+// Italy (ANNCSU) is also published: when publish.json says IT "public", the Italian packs the internal catalog holds go
+// to the public 'catalog' release, the one the app reads. Italy is built only when the register is newer than both.
 //   node refresh.mjs [--dry-run] [--rebuild-italy]
 // --dry-run builds and verifies, publishes nothing and keeps no state. --rebuild-italy builds Italy again from the
 // register the catalog already holds: for a correction of the generator.
@@ -14,6 +14,7 @@ import { basename, join } from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { probeAll } from "./generator/probe.mjs";
+import { healPublicCatalog, publishPublicCatalog } from "./public-catalog.mjs";
 
 const CATALOG_TAG = "catalog-internal";
 const MANIFEST = "manifest-v2.json";
@@ -89,10 +90,11 @@ const snapshotOf = manifest => italian(manifest).map(pack => pack.sourceSnapshot
 
 function internalCatalog() {
   const folder = mkdtempSync(join(tmpdir(), "internal-"));
-  // A run that died between removing and uploading left only the copy.
-  try { gh("release", "download", CATALOG_TAG, "--pattern", MANIFEST, "--dir", folder); }
-  catch { gh("release", "download", CATALOG_TAG, "--pattern", PREVIOUS, "--dir", folder); }
-  return read(join(folder, MANIFEST), undefined) ?? read(join(folder, PREVIOUS));
+  // A run that died between removing and uploading left only the copy. A download that fails is not that: it stops here.
+  const name = JSON.parse(gh("release", "view", CATALOG_TAG, "--json", "assets")).assets
+    .some(asset => asset.name === MANIFEST && asset.state === "uploaded") ? MANIFEST : PREVIOUS;
+  gh("release", "download", CATALOG_TAG, "--pattern", name, "--dir", folder);
+  return read(join(folder, name));
 }
 
 /** No Italian area may disappear or lose more accesses than the rule allows. */
@@ -148,7 +150,10 @@ async function buildItaly() {
 /** Returns the date of the Italian data the internal catalog holds after this step. */
 async function italy(rule) {
   const maxDrop = rule.maxCountDrop ?? 0.02;
-  const shared = await (await fetch(`${releases}/${PUBLIC_CATALOG}`, { signal: AbortSignal.timeout(60_000) })).json();
+  if (rule.public && !dry) healPublicCatalog(gh);
+  const answer = await fetch(`${releases}/${PUBLIC_CATALOG}`, { signal: AbortSignal.timeout(60_000) });
+  if (!answer.ok) throw new Error(`The public catalog answered ${answer.status}`);
+  const shared = await answer.json();
   const held = internalCatalog();
   // Public packs close to expiry are not imported: the register is asked and, when newer, built.
   const usable = snapshotOf(shared) > snapshotOf(held) && freshEnough(shared.expiresAt);
@@ -171,6 +176,17 @@ async function italy(rule) {
   upload(`it-${snapshotOf(built)}`, out, built.packs);
   catalog(replaceItaly(built, maxDrop));
   return snapshotOf(built);
+}
+
+/** The public catalog offers Italy only: the other countries stay internal until they are proven on a phone. */
+function italyToPublic(maxDrop) {
+  const held = internalCatalog();
+  const next = { ...held, packs: italian(held) };
+  const outcome = publishPublicCatalog(gh, next, current => {
+    requireComplete(next, current, maxDrop);
+    requireValid("IT", next.expiresAt);
+  }, { dry });
+  console.log(`::notice title=IT public::${outcome}: ${next.packs.length} packs of ${snapshotOf(next)}`);
 }
 
 function put(file) {
@@ -255,7 +271,10 @@ mkdirSync("generator", { recursive: true });
 for (const item of verdicts) console.log(`::notice title=source ${item.country}::${item.status}: ${item.reason}`);
 let failed = false;
 if (publish.IT) {
-  try { state.IT = { snapshot: await italy(publish.IT) }; }
+  try {
+    state.IT = { snapshot: await italy(publish.IT) };
+    if (publish.IT.public) italyToPublic(publish.IT.maxCountDrop ?? 0.02);
+  }
   catch (error) {
     failed = true;
     console.log(`::error title=IT::${error.message}`);
