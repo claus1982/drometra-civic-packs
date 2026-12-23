@@ -271,14 +271,16 @@ mkdirSync("generator", { recursive: true });
 for (const item of verdicts) console.log(`::notice title=source ${item.country}::${item.status}: ${item.reason}`);
 let failed = false;
 if (publish.IT) {
-  try {
-    state.IT = { snapshot: await italy(publish.IT) };
-    if (publish.IT.public) italyToPublic(publish.IT.maxCountDrop ?? 0.02);
-  }
-  catch (error) {
-    failed = true;
-    console.log(`::error title=IT::${error.message}`);
-  }
+  const guard = async step => {
+    try { await step(); }
+    catch (error) {
+      failed = true;
+      console.log(`::error title=IT::${error.message}`);
+    }
+  };
+  await guard(async () => { state.IT = { snapshot: await italy(publish.IT) }; });
+  // What the internal catalog already holds is published even when the register cannot be asked today.
+  if (publish.IT.public) await guard(() => italyToPublic(publish.IT.maxCountDrop ?? 0.02));
 }
 for (const [country, rule] of Object.entries(publish).filter(([country]) => country !== "IT")) {
   const verdict = verdicts.find(item => item.country === country);
