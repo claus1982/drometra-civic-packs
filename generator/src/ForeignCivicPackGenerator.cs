@@ -5,7 +5,10 @@ using CivicPacks.Format;
 namespace CivicPacks.Foreign;
 
 internal sealed record ForeignCivicPackOutput(string Country, int Region, string Area, long Generation, DateOnly Snapshot,
-    CivicShardImage Pack, int Municipalities, int Streets, int Accesses, int AccessesWithPoint);
+    CivicShardImage Pack, int Municipalities, int Streets, int Accesses, int AccessesWithPoint)
+{
+    public byte[]? Extras { get; init; }
+}
 
 internal static class ForeignCivicPackGenerator
 {
@@ -27,7 +30,12 @@ internal static class ForeignCivicPackGenerator
         if (catalog.Country != country || rows.Any(row => row.Country != country))
             throw new ArgumentException("Rows of another country", nameof(rows));
         return rows.GroupBy(row => row.Area, StringComparer.Ordinal).OrderBy(group => group.Key, StringComparer.Ordinal)
-            .Select(group => GenerateArea(country, snapshot, group.Key, group.ToList(), catalog, coordinateStepE7)).ToList();
+            .Select(group =>
+            {
+                var area = group.ToList();
+                var pack = GenerateArea(country, snapshot, group.Key, area, catalog, coordinateStepE7);
+                return catalog.WantsExtras ? pack with { Extras = ForeignCivicExtras.Of(pack.Pack, area, catalog) } : pack;
+            }).ToList();
     }
 
     private static ForeignCivicPackOutput GenerateArea(string country, DateOnly snapshot, string area, List<ForeignAccessRow> rows,
@@ -78,7 +86,7 @@ internal static class ForeignCivicPackGenerator
         var towns = names.Select(pair =>
         {
             var box = boxes.GetValueOrDefault(pair.Key);
-            return new CivicShardMunicipalityInput(MunicipalityCode(country, pair.Key), pair.Value, AlternateName(country, pair.Value), country,
+            return new CivicShardMunicipalityInput(MunicipalityCode(country, pair.Key), pair.Value, catalog.SecondName(pair.Key, pair.Value), country,
                 box.South / CivicShardFormat.CoordinateScale, box.West / CivicShardFormat.CoordinateScale,
                 box.North / CivicShardFormat.CoordinateScale, box.East / CivicShardFormat.CoordinateScale);
         }).ToArray();

@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "country": "NL",
+  "tier": "official",
+  "dataset": "BAG",
+  "attribution": "Kadaster, Basisregistratie Adressen en Gebouwen (BAG) via PDOK, CC0; data reformatted, coordinates converted to WGS84.",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "license": "CC0-1.0",
+  "redistribution": {
+    "evidence": "https://service.pdok.nl/kadaster/bag/atom/bag.xml",
+    "verifiedOn": "2026-12-22"
+  },
+  "fetch": {
+    "kind": "http",
+    "url": "https://service.pdok.nl/kadaster/bag/atom/downloads/bag-light.gpkg",
+    "probe": "last-modified",
+    "cadenceDays": 30
+  },
+  "expiryMonths": 3,
+  "format": {
+    "kind": "delimited",
+    "delimiter": ";",
+    "crs": "EPSG:28992",
+    "box": [
+      50.7,
+      53.7,
+      3.2,
+      7.3
+    ],
+    "columns": {
+      "id": "id",
+      "street": "street",
+      "number": "number",
+      "exponent": "suffix",
+      "municipalityCode": "town",
+      "municipalityName": "townName",
+      "postal": "postcode",
+      "x": "x",
+      "y": "y"
+    },
+    "municipalityTable": true,
+    "municipalityTableKey": "gemeente",
+    "regionIsArea": true,
+    "extras": true,
+    "postalLength": 6,
+    "postalLetters": true,
+    "prepare": {
+      "kind": "geopackage",
+      "geometryColumn": "geom",
+      "sql": "select nummeraanduiding_hoofdadres_identificatie as id, openbare_ruimte_naam as street, huisnummer as number, coalesce(huisletter,'') || coalesce(toevoeging,'') as suffix, woonplaats_identificatie as town, woonplaats_naam as townName, bronhouder_identificatie as gemeente, postcode, geom from verblijfsobject where status in ('Verblijfsobject in gebruik','Verblijfsobject in gebruik (niet ingemeten)','Verbouwing verblijfsobject') union all select nummeraanduiding_hoofdadres_identificatie as id, openbare_ruimte_naam as street, huisnummer as number, coalesce(huisletter,'') || coalesce(toevoeging,'') as suffix, woonplaats_identificatie as town, woonplaats_naam as townName, bronhouder_identificatie as gemeente, postcode, geom from ligplaats where status = 'Plaats aangewezen' union all select nummeraanduiding_hoofdadres_identificatie as id, openbare_ruimte_naam as street, huisnummer as number, coalesce(huisletter,'') || coalesce(toevoeging,'') as suffix, woonplaats_identificatie as town, woonplaats_naam as townName, bronhouder_identificatie as gemeente, postcode, geom from standplaats where status = 'Plaats aangewezen'"
+    }
+  }
+}

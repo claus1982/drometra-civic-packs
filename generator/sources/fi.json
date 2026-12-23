@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "country": "FI",
+  "tier": "official",
+  "dataset": "Ryhti osoitetiedot",
+  "attribution": "Lähde: Syke Ryhti; Lähde: Tilastokeskus. CC BY 4.0. Data reformatted, rows of one address merged.",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "license": "CC-BY-4.0",
+  "redistribution": {
+    "evidence": "https://www.syke.fi/fi/ymparistotieto/kayttolupa-ja-vastuut",
+    "verifiedOn": "2026-12-22"
+  },
+  "fetch": {
+    "kind": "http",
+    "url": "https://paikkatiedot.ymparisto.fi/geoserver/www/open_address.csv.gz",
+    "probe": "last-modified",
+    "cadenceDays": 30
+  },
+  "expiryMonths": 3,
+  "format": {
+    "kind": "delimited",
+    "delimiter": ",",
+    "crs": "EPSG:25835",
+    "box": [59.5, 70.5, 19.0, 32.0],
+    "columns": {
+      "id": "address_key",
+      "street": "address_name_fin",
+      "streetAlternative": "address_name_swe",
+      "number": "number_part_of_address_number",
+      "exponent": "subdivision_letter_of_address_number",
+      "municipalityCode": "municipality_number",
+      "postal": "postal_code",
+      "x": "X",
+      "y": "Y"
+    },
+    "municipalityTable": true,
+    "mergeSameAddress": true,
+    "regionIsArea": true,
+    "extras": true,
+    "postalLength": 5
+  }
+}

@@ -1,0 +1,343 @@
+# Gemeenten: code \t name \t area (provincie). From PDOK bestuurlijke gebieden (Kadaster).
+0014	Groningen	20
+0034	Almere	24
+0037	Stadskanaal	20
+0047	Veendam	20
+0050	Zeewolde	24
+0059	Achtkarspelen	21
+0060	Ameland	21
+0072	Harlingen	21
+0074	Heerenveen	21
+0080	Leeuwarden	21
+0085	Ooststellingwerf	21
+0086	Opsterland	21
+0088	Schiermonnikoog	21
+0090	Smallingerland	21
+0093	Terschelling	21
+0096	Vlieland	21
+0098	Weststellingwerf	21
+0106	Assen	22
+0109	Coevorden	22
+0114	Emmen	22
+0118	Hoogeveen	22
+0119	Meppel	22
+0141	Almelo	23
+0147	Borne	23
+0148	Dalfsen	23
+0150	Deventer	23
+0153	Enschede	23
+0158	Haaksbergen	23
+0160	Hardenberg	23
+0163	Hellendoorn	23
+0164	Hengelo (O)	23
+0166	Kampen	23
+0168	Losser	23
+0171	Noordoostpolder	24
+0173	Oldenzaal	23
+0175	Ommen	23
+0177	Raalte	23
+0180	Staphorst	23
+0183	Tubbergen	23
+0184	Urk	24
+0189	Wierden	23
+0193	Zwolle	23
+0197	Aalten	25
+0200	Apeldoorn	25
+0202	Arnhem	25
+0203	Barneveld	25
+0209	Beuningen	25
+0213	Brummen	25
+0214	Buren	25
+0216	Culemborg	25
+0221	Doesburg	25
+0222	Doetinchem	25
+0225	Druten	25
+0226	Duiven	25
+0228	Ede	25
+0230	Elburg	25
+0232	Epe	25
+0233	Ermelo	25
+0243	Harderwijk	25
+0244	Hattem	25
+0246	Heerde	25
+0252	Heumen	25
+0262	Lochem	25
+0263	Maasdriel	25
+0267	Nijkerk	25
+0268	Nijmegen	25
+0269	Oldebroek	25
+0273	Putten	25
+0274	Renkum	25
+0275	Rheden	25
+0277	Rozendaal	25
+0279	Scherpenzeel	25
+0281	Tiel	25
+0285	Voorst	25
+0289	Wageningen	25
+0293	Westervoort	25
+0294	Winterswijk	25
+0296	Wijchen	25
+0297	Zaltbommel	25
+0299	Zevenaar	25
+0301	Zutphen	25
+0302	Nunspeet	25
+0303	Dronten	24
+0307	Amersfoort	26
+0308	Baarn	26
+0310	De Bilt	26
+0312	Bunnik	26
+0313	Bunschoten	26
+0317	Eemnes	26
+0321	Houten	26
+0327	Leusden	26
+0331	Lopik	26
+0335	Montfoort	26
+0339	Renswoude	26
+0340	Rhenen	26
+0342	Soest	26
+0344	Utrecht	26
+0345	Veenendaal	26
+0351	Woudenberg	26
+0352	Wijk bij Duurstede	26
+0353	IJsselstein	26
+0355	Zeist	26
+0356	Nieuwegein	26
+0358	Aalsmeer	27
+0361	Alkmaar	27
+0362	Amstelveen	27
+0363	Amsterdam	27
+0373	Bergen (NH)	27
+0375	Beverwijk	27
+0376	Blaricum	27
+0377	Bloemendaal	27
+0383	Castricum	27
+0384	Diemen	27
+0385	Edam-Volendam	27
+0388	Enkhuizen	27
+0392	Haarlem	27
+0394	Haarlemmermeer	27
+0396	Heemskerk	27
+0397	Heemstede	27
+0399	Heiloo	27
+0400	Den Helder	27
+0402	Hilversum	27
+0405	Hoorn	27
+0406	Huizen	27
+0415	Landsmeer	27
+0417	Laren	27
+0420	Medemblik	27
+0431	Oostzaan	27
+0432	Opmeer	27
+0437	Ouder-Amstel	27
+0439	Purmerend	27
+0441	Schagen	27
+0448	Texel	27
+0450	Uitgeest	27
+0451	Uithoorn	27
+0453	Velsen	27
+0473	Zandvoort	27
+0479	Zaanstad	27
+0482	Alblasserdam	28
+0484	Alphen aan den Rijn	28
+0489	Barendrecht	28
+0498	Drechterland	27
+0502	Capelle aan den IJssel	28
+0503	Delft	28
+0505	Dordrecht	28
+0512	Gorinchem	28
+0513	Gouda	28
+0518	's-Gravenhage	28
+0523	Hardinxveld-Giessendam	28
+0531	Hendrik-Ido-Ambacht	28
+0532	Stede Broec	27
+0534	Hillegom	28
+0537	Katwijk	28
+0542	Krimpen aan den IJssel	28
+0546	Leiden	28
+0547	Leiderdorp	28
+0553	Lisse	28
+0556	Maassluis	28
+0569	Nieuwkoop	28
+0575	Noordwijk	28
+0579	Oegstgeest	28
+0589	Oudewater	26
+0590	Papendrecht	28
+0597	Ridderkerk	28
+0599	Rotterdam	28
+0603	Rijswijk	28
+0606	Schiedam	28
+0610	Sliedrecht	28
+0613	Albrandswaard	28
+0622	Vlaardingen	28
+0626	Voorschoten	28
+0627	Waddinxveen	28
+0629	Wassenaar	28
+0632	Woerden	26
+0637	Zoetermeer	28
+0638	Zoeterwoude	28
+0642	Zwijndrecht	28
+0654	Borsele	29
+0664	Goes	29
+0668	West Maas en Waal	25
+0677	Hulst	29
+0678	Kapelle	29
+0687	Middelburg	29
+0703	Reimerswaal	29
+0715	Terneuzen	29
+0716	Tholen	29
+0717	Veere	29
+0718	Vlissingen	29
+0736	De Ronde Venen	26
+0737	Tytsjerksteradiel	21
+0743	Asten	30
+0744	Baarle-Nassau	30
+0748	Bergen op Zoom	30
+0753	Best	30
+0755	Boekel	30
+0757	Boxtel	30
+0758	Breda	30
+0762	Deurne	30
+0765	Pekela	20
+0766	Dongen	30
+0770	Eersel	30
+0772	Eindhoven	30
+0777	Etten-Leur	30
+0779	Geertruidenberg	30
+0784	Gilze en Rijen	30
+0785	Goirle	30
+0794	Helmond	30
+0796	's-Hertogenbosch	30
+0797	Heusden	30
+0798	Hilvarenbeek	30
+0809	Loon op Zand	30
+0820	Nuenen, Gerwen en Nederwetten	30
+0823	Oirschot	30
+0824	Oisterwijk	30
+0826	Oosterhout	30
+0828	Oss	30
+0840	Rucphen	30
+0845	Sint-Michielsgestel	30
+0847	Someren	30
+0848	Son en Breugel	30
+0851	Steenbergen	30
+0852	Waterland	27
+0855	Tilburg	30
+0858	Valkenswaard	30
+0861	Veldhoven	30
+0865	Vught	30
+0866	Waalre	30
+0867	Waalwijk	30
+0873	Woensdrecht	30
+0879	Zundert	30
+0880	Wormerland	27
+0882	Landgraaf	31
+0888	Beek	31
+0889	Beesel	31
+0893	Bergen (L)	31
+0899	Brunssum	31
+0907	Gennep	31
+0917	Heerlen	31
+0928	Kerkrade	31
+0935	Maastricht	31
+0938	Meerssen	31
+0944	Mook en Middelaar	31
+0946	Nederweert	31
+0957	Roermond	31
+0965	Simpelveld	31
+0971	Stein	31
+0981	Vaals	31
+0983	Venlo	31
+0984	Venray	31
+0986	Voerendaal	31
+0988	Weert	31
+0994	Valkenburg aan de Geul	31
+0995	Lelystad	24
+1507	Horst aan de Maas	31
+1509	Oude IJsselstreek	25
+1525	Teylingen	28
+1581	Utrechtse Heuvelrug	26
+1586	Oost Gelre	25
+1598	Koggenland	27
+1621	Lansingerland	28
+1640	Leudal	31
+1641	Maasgouw	31
+1652	Gemert-Bakel	30
+1655	Halderberge	30
+1658	Heeze-Leende	30
+1659	Laarbeek	30
+1667	Reusel-De Mierden	30
+1669	Roerdalen	31
+1674	Roosendaal	30
+1676	Schouwen-Duiveland	29
+1680	Aa en Hunze	22
+1681	Borger-Odoorn	22
+1690	De Wolden	22
+1695	Noord-Beveland	29
+1696	Wijdemeren	27
+1699	Noordenveld	22
+1700	Twenterand	23
+1701	Westerveld	22
+1705	Lingewaard	25
+1706	Cranendonck	30
+1708	Steenwijkerland	23
+1709	Moerdijk	30
+1711	Echt-Susteren	31
+1714	Sluis	29
+1719	Drimmelen	30
+1721	Bernheze	30
+1723	Alphen-Chaam	30
+1724	Bergeijk	30
+1728	Bladel	30
+1729	Gulpen-Wittem	31
+1730	Tynaarlo	22
+1731	Midden-Drenthe	22
+1734	Overbetuwe	25
+1735	Hof van Twente	23
+1740	Neder-Betuwe	25
+1742	Rijssen-Holten	23
+1771	Geldrop-Mierlo	30
+1773	Olst-Wijhe	23
+1774	Dinkelland	23
+1783	Westland	28
+1842	Midden-Delfland	28
+1859	Berkelland	25
+1876	Bronckhorst	25
+1883	Sittard-Geleen	31
+1884	Kaag en Braassem	28
+1891	Dantumadiel	21
+1892	Zuidplas	28
+1894	Peel en Maas	31
+1895	Oldambt	20
+1896	Zwartewaterland	23
+1900	Súdwest-Fryslân	21
+1901	Bodegraven-Reeuwijk	28
+1903	Eijsden-Margraten	31
+1904	Stichtse Vecht	26
+1911	Hollands Kroon	27
+1916	Leidschendam-Voorburg	28
+1924	Goeree-Overflakkee	28
+1926	Pijnacker-Nootdorp	28
+1930	Nissewaard	28
+1931	Krimpenerwaard	28
+1940	De Fryske Marren	21
+1942	Gooise Meren	27
+1945	Berg en Dal	25
+1948	Meierijstad	30
+1949	Waadhoeke	21
+1950	Westerwolde	20
+1952	Midden-Groningen	20
+1954	Beekdaelen	31
+1955	Montferland	25
+1959	Altena	30
+1960	West Betuwe	25
+1961	Vijfheerenlanden	26
+1963	Hoeksche Waard	28
+1966	Het Hogeland	20
+1969	Westerkwartier	20
+1970	Noardeast-Fryslân	21
+1978	Molenlanden	28
+1979	Eemsdelta	20
+1980	Dijk en Waard	27
+1982	Land van Cuijk	30
+1991	Maashorst	30
+1992	Voorne aan Zee	28

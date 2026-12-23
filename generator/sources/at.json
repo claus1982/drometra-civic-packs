@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "country": "AT",
+  "tier": "official",
+  "dataset": "Adressregister Stichtagsdaten",
+  "attribution": "© Österreichisches Adressregister, Stichtagsdaten vom {snapshotDate}. CC BY 4.0. Data reformatted.",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "license": "CC-BY-4.0",
+  "redistribution": {
+    "evidence": "https://www.bev.gv.at/Services/Downloads/Produktbezogene-Downloads/Unentgeltliche-Produkte/Adressregister.html",
+    "verifiedOn": "2026-12-22"
+  },
+  "fetch": {
+    "kind": "http",
+    "url": "https://data.bev.gv.at/download/Adressregister/Adresse_Relationale_Tabellen_Stichtagsdaten.zip",
+    "probe": "last-modified",
+    "cadenceDays": 90
+  },
+  "expiryMonths": 8,
+  "format": {
+    "kind": "delimited",
+    "delimiter": ";",
+    "crs": "EPSG:31256",
+    "box": [46.3, 49.1, 9.4, 17.2],
+    "columns": {
+      "id": "id",
+      "street": "street",
+      "number": "number",
+      "exponent": "suffix",
+      "municipalityCode": "gemeinde",
+      "municipalityName": "town",
+      "locality": "place",
+      "postal": "postal",
+      "x": "x",
+      "y": "y",
+      "crs": "epsg"
+    },
+    "areaPrefixLength": 1,
+    "regionIsArea": true,
+    "extras": true,
+    "mergeSameAddress": true,
+    "postalLength": 4,
+    "prepare": {
+      "kind": "tables",
+      "tables": {
+        "adresse": "ADRESSE.csv",
+        "strasse": "STRASSE.csv",
+        "gemeinde": "GEMEINDE.csv",
+        "ortschaft": "ORTSCHAFT.csv"
+      },
+      "sql": "select a.ADRCD as id, s.STRASSENNAME as street, a.HAUSNRZAHL1 as number, a.HAUSNRBUCHSTABE1 as suffix, a.GKZ as gemeinde, g.GEMEINDENAME as town, case when o.ORTSNAME = g.GEMEINDENAME then '' when o.ORTSNAME like g.GEMEINDENAME || ',%' then substr(o.ORTSNAME, 1 + case when instr(o.ORTSNAME, ':') > 0 then instr(o.ORTSNAME, ':') else length(g.GEMEINDENAME) + 1 end) else o.ORTSNAME end as place, a.PLZ as postal, a.RW as x, a.HW as y, a.EPSG as epsg from adresse a join strasse s on s.SKZ = a.SKZ join gemeinde g on g.GKZ = a.GKZ left join ortschaft o on o.GKZ = a.GKZ and o.OKZ = a.OKZ"
+    }
+  }
+}
