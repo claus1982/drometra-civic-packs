@@ -3,6 +3,7 @@ using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using CivicPacks.Format;
 
 namespace CivicPacks.Foreign;
@@ -11,7 +12,8 @@ public sealed record ForeignCivicPackEntry(
     string Country, string AreaType, string AreaCode, string AreaName, int RegionCode, string RegionName, long Generation, int FormatVersion,
     string SourceSnapshot, string SourceSha256, string ObjectPath, string ReleaseTag, string Encoding, long DownloadBytes, long InstalledBytes,
     string Sha256Download, string Sha256Installed, int MunicipalityCount, int StreetCount, int AccessCount, int AccessWithPointCount,
-    string SourceDataset, string Attribution, string LicenseUrl, string ExpiresAt);
+    string SourceDataset, string Attribution, string LicenseUrl, string ExpiresAt,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] ForeignCivicExtrasEntry? Extras = null);
 
 internal sealed record ForeignCivicSource(string Dataset, string Attribution, string LicenseUrl);
 
@@ -28,6 +30,7 @@ public static class ForeignCivicPackCommand
     public static DateOnly ExpiresOn(DateOnly snapshot, int months = 3) => snapshot.AddMonths(months);
 
     private const string DescriptorOption = "--foreign-descriptor=";
+    private const string MunicipalitiesOption = "--civic-pack-municipalities=";
 
     internal static IReadOnlyDictionary<string, ForeignCivicSource> Sources =>
         ForeignSourceRegistry.Countries.ToDictionary(item => item.Key, item => item.Value.ToSource(), StringComparer.Ordinal);
@@ -81,6 +84,7 @@ public static class ForeignCivicPackCommand
                         reader.RegionCode != entry.RegionCode || reader.Generation != entry.Generation || reader.AccessCount != entry.AccessCount ||
                         reader.Shard.StreetCount != entry.StreetCount || reader.Shard.MunicipalityCount != entry.MunicipalityCount)
                         throw new InvalidDataException("header or counts");
+                    CivicExtrasFiles.Verify(entry, directory);
                 }
                 catch (Exception failure) when (failure is InvalidDataException or IOException or InvalidCivicShardException)
                 {
@@ -97,15 +101,15 @@ public static class ForeignCivicPackCommand
     {
         var country = args.Required(Option).ToUpperInvariant();
         var descriptor = Descriptor(args, country);
-        var source = descriptor.ToSource();
         var sources = args.Values(SourceOption);
         if (sources.Count == 0) throw new ArgumentException("Missing " + SourceOption);
         var snapshot = DateOnly.ParseExact(args.Required(SnapshotOption), "yyyy-MM-dd", CultureInfo.InvariantCulture);
+        var source = descriptor.ToSource(snapshot);
         var names = ReadNames(args.Required(NamesOption));
         var directory = args.Required(OutOption);
         Directory.CreateDirectory(directory);
         var releaseTag = $"{country.ToLowerInvariant()}-{snapshot:yyyy-MM-dd}";
-        var catalog = new ForeignStreetCatalog(country);
+        var catalog = new ForeignStreetCatalog(country) { WantsExtras = descriptor.Format.Extras };
         var entries = new List<ForeignCivicPackEntry>();
         using var sourceHash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
 
@@ -119,24 +123,14 @@ public static class ForeignCivicPackCommand
                     if (check.Country != country || check.AreaCode != pack.Area) throw new InvalidDataException("Pack header mismatch");
                 var download = CivicPackDeltaCodec.Encode(pack.Pack.Content);
                 var objectName = ForeignCivicPackGenerator.ObjectName(pack);
-                var path = Path.Combine(directory, objectName);
-                if (File.Exists(path))
-                {
-                    if (!File.ReadAllBytes(path).AsSpan().SequenceEqual(download))
-                        throw new InvalidOperationException($"{objectName} already exists with other bytes; published objects are immutable");
-                }
-                else
-                {
-                    File.WriteAllBytes(path + ".tmp", download);
-                    File.Move(path + ".tmp", path, overwrite: false);
-                }
+                CivicExtrasFiles.Publish(directory, objectName, download);
                 if (installedCopy) File.WriteAllBytes(Path.Combine(directory, objectName[..^".dbr".Length]), pack.Pack.Content);
                 entries.Add(new ForeignCivicPackEntry(country, "area", pack.Area, name.Area, pack.Region, name.Region, pack.Generation,
                     CivicPackFormat.ForeignFormatVersion, snapshot.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), "", objectName,
                     releaseTag, CivicPackDeltaCodec.Encoding, download.LongLength, pack.Pack.Content.LongLength,
                     ForeignCivicPackGenerator.Hex(download), Convert.ToHexStringLower(pack.Pack.Sha256), pack.Municipalities, pack.Streets,
                     pack.Accesses, pack.AccessesWithPoint, source.Dataset, source.Attribution, source.LicenseUrl,
-                    ExpiresOn(snapshot, descriptor.ExpiryMonths).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)));
+                    ExpiresOn(snapshot, descriptor.ExpiryMonths).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), CivicExtrasFiles.Write(pack, directory, log)));
                 log.WriteLine(string.Create(CultureInfo.InvariantCulture,
                     $"{objectName}: {name.Area}, {pack.Municipalities} municipalities, {pack.Streets} streets, {pack.Accesses} accesses ({pack.AccessesWithPoint} with point), installed {pack.Pack.Content.Length} B, download {download.Length} B"));
             }
@@ -146,14 +140,14 @@ public static class ForeignCivicPackCommand
         switch (descriptor.Format.Kind == "delimited" ? "delimited" : country)
         {
             case "delimited":
-                Emit(DelimitedRows(sources, descriptor, catalog));
+                Emit(DelimitedRows(sources, descriptor, catalog, args));
                 break;
             case "FR":
                 foreach (var file in sources.SelectMany(path => Directory.Exists(path)
                              ? Directory.GetFiles(path, "adresses-*.csv.gz").Order(StringComparer.Ordinal).ToArray() : [path]))
                 {
                     var department = Path.GetFileName(file)["adresses-".Length..^".csv.gz".Length];
-                    using var gzip = new GZipStream(File.OpenRead(file), CompressionMode.Decompress);
+                    using var gzip = new CompleteGzipStream(file);
                     Emit(BanArchiveRows.Read(gzip, department, catalog).ToList());
                 }
                 break;
@@ -217,8 +211,10 @@ public static class ForeignCivicPackCommand
         return descriptor.Country == country ? descriptor : throw new ArgumentException($"Descriptor of {descriptor.Country} given for {country}");
     }
 
-    private static List<ForeignAccessRow> DelimitedRows(IReadOnlyList<string> sources, ForeignSourceDescriptor descriptor, ForeignStreetCatalog catalog)
+    private static List<ForeignAccessRow> DelimitedRows(IReadOnlyList<string> sources, ForeignSourceDescriptor descriptor, ForeignStreetCatalog catalog,
+        string[] args)
     {
+        var municipalities = descriptor.Format.MunicipalityTable ? ReadMunicipalities(args.Required(MunicipalitiesOption)) : null;
         var rows = new List<ForeignAccessRow>();
         foreach (var file in sources.SelectMany(path => Directory.Exists(path) ? Directory.GetFiles(path).Order(StringComparer.Ordinal).ToArray() : [path]))
         {
@@ -231,16 +227,23 @@ public static class ForeignCivicPackCommand
                 foreach (var table in tables)
                 {
                     using var stream = table.Open();
-                    rows.AddRange(DelimitedAddressRows.Read(stream, descriptor, catalog));
+                    rows.AddRange(DelimitedAddressRows.Read(stream, descriptor, catalog, municipalities: municipalities));
                 }
                 continue;
             }
             using Stream input = file.EndsWith(".gz", StringComparison.OrdinalIgnoreCase)
-                ? new GZipStream(File.OpenRead(file), CompressionMode.Decompress) : File.OpenRead(file);
-            rows.AddRange(DelimitedAddressRows.Read(input, descriptor, catalog));
+                ? new CompleteGzipStream(file) : File.OpenRead(file);
+            rows.AddRange(DelimitedAddressRows.Read(input, descriptor, catalog, municipalities: municipalities));
         }
-        return rows;
+        return descriptor.Format.MergeSameAddress ? ForeignAccessMerge.SameAddress(rows) : rows;
     }
+
+    internal static Dictionary<string, ForeignMunicipality> ReadMunicipalities(string path) =>
+        File.ReadLines(path).Where(line => line.Length > 0 && line[0] != '#').Select(line => line.Split('\t'))
+            .ToDictionary(fields => fields[0],
+                fields => fields.Length is 3 or 4 && fields.All(field => field.Length > 0)
+                    ? new ForeignMunicipality(fields[1], fields[2], fields.ElementAtOrDefault(3)) : throw new InvalidDataException("Invalid municipality table line " + fields[0]),
+                StringComparer.Ordinal);
 
     private static List<ForeignAccessRow> PrgRows(IReadOnlyList<string> sources, ForeignStreetCatalog catalog)
     {

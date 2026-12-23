@@ -3,7 +3,9 @@
 // publish.json, upload the new objects and then point the INTERNAL catalog at them. A failure leaves the catalog as it was.
 // Italy (ANNCSU) takes the packs of the public 'catalog' release when they are current, and builds them only when the
 // register is newer. The public 'catalog' release is read here, never written.
-//   node refresh.mjs [--dry-run]     (--dry-run builds and verifies, publishes nothing and keeps no state)
+//   node refresh.mjs [--dry-run] [--rebuild-italy]
+// --dry-run builds and verifies, publishes nothing and keeps no state. --rebuild-italy builds Italy again from the
+// register the catalog already holds: for a correction of the generator.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createWriteStream, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
@@ -20,6 +22,7 @@ const PUBLIC_CATALOG = "catalog/manifest-v2.json";
 const ANNCSU = "https://anncsu.open.agenziaentrate.gov.it/age-inspire/opendata/anncsu/getds.php?INDIR_";
 const ANNCSU_REGIONS = "PIEM VALL LOMB TREN VENE FRIU LIGU EMIL TOSC UMBR MARC LAZI ABRU MOLI CAMP PUGL BASI CALA SICI SARD".split(" ");
 const dry = process.argv.includes("--dry-run");
+const rebuild = process.argv.includes("--rebuild-italy");
 const read = (path, fallback) => (existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : fallback);
 function save(path, value) { writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`); }
 const gh = (...args) => execFileSync("gh", args, { encoding: "utf8" });
@@ -158,7 +161,7 @@ async function italy(rule) {
   const register = await registerDate();
   console.log(`::notice title=source IT::${register > current ? "rebuild" : "current"}: register of ${register}, held ${current}`);
   // A dry run always builds, to prove that this runner can.
-  if (register <= current && !dry) return current;
+  if (register <= current && !dry && !rebuild) return current;
   const { built, out } = await buildItaly();
   requireComplete(built, shared, maxDrop);
   requireValid("IT", built.expiresAt);
@@ -185,6 +188,12 @@ async function hierarchy(url) {
   return join(folder, "vazby-cr.csv");
 }
 
+/** A register that names its municipalities only by code comes with a table the generator has to be given. */
+function townTable(country) {
+  const table = `generator/municipalities/${country.toLowerCase()}.tsv`;
+  return existsSync(table) ? [`--civic-pack-municipalities=${table}`] : [];
+}
+
 async function refresh(country, rule, verdict, previous, maxDrop) {
   const stamp = verdict.status === "renew" ? new Date() : new Date(verdict.probe);
   // A source that names its files after a date says it itself.
@@ -195,7 +204,8 @@ async function refresh(country, rule, verdict, previous, maxDrop) {
   const out = mkdtempSync(join(tmpdir(), `${country}-packs-`));
   for (const url of rule.sources) await download(named(url), source);
   const inputs = readdirSync(source).length === 1 && country !== "FR" ? join(source, readdirSync(source)[0]) : source;
-  const extra = rule.hierarchy ? [`--ruian-hierarchy=${await hierarchy(named(rule.hierarchy))}`] : [];
+  const extra = townTable(country);
+  if (rule.hierarchy) extra.push(`--ruian-hierarchy=${await hierarchy(named(rule.hierarchy))}`);
   generator(...extra, `--build-foreign-civic-packs=${country}`, `--foreign-source=${inputs}`, `--civic-pack-snapshot=${snapshot}`,
     `--civic-pack-area-names=generator/area-names/${country.toLowerCase()}.tsv`, `--civic-pack-out=${out}`);
   generator(`--verify-foreign-civic-packs=${out}`);

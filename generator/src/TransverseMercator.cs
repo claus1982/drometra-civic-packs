@@ -10,13 +10,37 @@ internal static class TransverseMercator
     private const double FalseEasting = 500000.0;
     private const double FalseNorthingSouth = 10000000.0;
 
-    public static bool Supports(string crs) => Zone(crs) is not null;
+    private readonly record struct Grid(double A, double F, double CentralMeridian, double K0, double FalseEasting, double FalseNorthing);
+
+    private const double BesselA = 6377397.155, BesselF = 1 / 299.1528128, Arcsecond = Math.PI / 180 / 3600,
+        AustriaFalseNorthing = -5000000.0;
+
+    private static readonly SevenParameterShift Austria = new(577.326, 90.129, 463.919,
+        5.137 * Arcsecond, 1.474 * Arcsecond, 5.297 * Arcsecond, 2.4232e-6, F);
+
+    public static bool Supports(string crs) => crs == RdNewProjection.Crs || AustrianMeridian(crs) is not null || Zone(crs) is not null;
 
     public static (double Latitude, double Longitude) ToWgs84(string crs, double easting, double northing)
     {
+        if (crs == RdNewProjection.Crs) return RdNewProjection.ToWgs84(easting, northing);
+        if (AustrianMeridian(crs) is { } meridian) return FromAustria(meridian, easting, northing);
         var (zone, south) = Zone(crs) ?? throw new ArgumentException("Unsupported CRS " + crs, nameof(crs));
         if (zone == 0) return (northing, easting);
-        return Inverse(zone, south, easting, northing);
+        return Inverse(new Grid(A, F, (zone - 1) * 6 - 180 + 3, K0, FalseEasting, south ? FalseNorthingSouth : 0), easting, northing);
+    }
+
+    private static double? AustrianMeridian(string crs) => crs switch
+    {
+        "EPSG:31254" => 10 + 20 / 60.0,
+        "EPSG:31255" => 13 + 20 / 60.0,
+        "EPSG:31256" => 16 + 20 / 60.0,
+        _ => null,
+    };
+
+    private static (double Latitude, double Longitude) FromAustria(double meridian, double easting, double northing)
+    {
+        var (latitude, longitude) = Inverse(new Grid(BesselA, BesselF, meridian, 1, 0, AustriaFalseNorthing), easting, northing);
+        return Austria.Apply(latitude * Math.PI / 180, longitude * Math.PI / 180, BesselA, BesselF * (2 - BesselF));
     }
 
     private static (int Zone, bool South)? Zone(string crs)
@@ -33,12 +57,11 @@ internal static class TransverseMercator
         };
     }
 
-    private static (double Latitude, double Longitude) Inverse(int zone, bool south, double easting, double northing)
+    private static (double Latitude, double Longitude) Inverse(Grid grid, double easting, double northing)
     {
-        const double n0 = F / (2 - F);
-        var n = n0;
+        var n = grid.F / (2 - grid.F);
         double n2 = n * n, n3 = n2 * n, n4 = n3 * n, n5 = n4 * n, n6 = n5 * n;
-        var a = A / (1 + n) * (1 + n2 / 4 + n4 / 64 + n6 / 256);
+        var a = grid.A / (1 + n) * (1 + n2 / 4 + n4 / 64 + n6 / 256);
         double[] beta =
         [
             n / 2 - 2 * n2 / 3 + 37 * n3 / 96 - n4 / 360 - 81 * n5 / 512 + 96199 * n6 / 604800,
@@ -57,8 +80,8 @@ internal static class TransverseMercator
             4174 * n5 / 315 - 144838 * n6 / 6237,
             601676 * n6 / 22275,
         ];
-        var xi = (south ? northing - FalseNorthingSouth : northing) / (K0 * a);
-        var eta = (easting - FalseEasting) / (K0 * a);
+        var xi = (northing - grid.FalseNorthing) / (grid.K0 * a);
+        var eta = (easting - grid.FalseEasting) / (grid.K0 * a);
         double xiPrime = xi, etaPrime = eta;
         for (var j = 1; j <= 6; j++)
         {
@@ -69,7 +92,6 @@ internal static class TransverseMercator
         var phi = chi;
         for (var j = 1; j <= 6; j++) phi += delta[j - 1] * Math.Sin(2 * j * chi);
         var lambda = Math.Atan2(Math.Sinh(etaPrime), Math.Cos(xiPrime));
-        var central = (zone - 1) * 6 - 180 + 3;
-        return (phi * 180 / Math.PI, central + lambda * 180 / Math.PI);
+        return (phi * 180 / Math.PI, grid.CentralMeridian + lambda * 180 / Math.PI);
     }
 }

@@ -40,8 +40,10 @@ internal static class CivicPackGenerator
         var (region, snapshot) = archive.Metadata;
         var streets = new Dictionary<int, AnncsuStreet>();
         var counts = new Dictionary<string, int>(StringComparer.Ordinal);
+        var offered = new Dictionary<string, int>(StringComparer.Ordinal);
         List<AnncsuAccessRow> rows;
-        using (var stream = archive.Csv.Open()) rows = AnncsuArchiveRows.Read(stream, region, streets, counts, cancellationToken).ToList();
+        using (var stream = archive.Csv.Open()) rows = AnncsuArchiveRows.Read(stream, region, streets, counts, cancellationToken, offered).ToList();
+        AnncsuArchiveRows.RequireCoverage(offered, counts);
 
         var packs = new List<CivicPackOutput> { Generate(region, snapshot, CivicPackArea.Region, rows, streets, coordinateStepE7) };
         var regionProvinces = counts.Keys.Select(code => Town(code).Province).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray();
@@ -226,12 +228,7 @@ public static class CivicPackCommand
             throw new InvalidOperationException($"{repeated.Key.AreaType} {repeated.Key.AreaCode} comes from more than one archive");
         var files = objects.Concat(compactObjects).Select(item => (item.Entry.ObjectPath, item.Download)).ToList();
         if (municipalityEntry is not null) files.Add((municipalityEntry.ObjectPath, municipalityDownload!));
-        foreach (var (name, download) in files)
-        {
-            var path = Path.Combine(directory, name);
-            if (File.Exists(path) && !File.ReadAllBytes(path).AsSpan().SequenceEqual(download))
-                throw new InvalidOperationException($"{name} already exists with other bytes; published objects are immutable");
-        }
+        foreach (var (name, download) in files) RefuseOtherBytes(directory, name, download);
         if (municipalityEntry is not null)
         {
             var path = Path.Combine(directory, municipalityEntry.ObjectPath);
@@ -262,7 +259,14 @@ public static class CivicPackCommand
         File.Move(temporary, path, overwrite: true);
     }
 
-    private static void WriteNew(string path, byte[] content)
+    internal static void RefuseOtherBytes(string directory, string name, byte[] content)
+    {
+        var path = Path.Combine(directory, name);
+        if (File.Exists(path) && !File.ReadAllBytes(path).AsSpan().SequenceEqual(content))
+            throw new InvalidOperationException($"{name} already exists with other bytes; published objects are immutable");
+    }
+
+    internal static void WriteNew(string path, byte[] content)
     {
         var temporary = path + ".tmp";
         File.WriteAllBytes(temporary, content);

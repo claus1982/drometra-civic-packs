@@ -8,6 +8,8 @@ namespace CivicPacks.Foreign;
 internal readonly record struct ForeignStreet(string Country, string Area, string Municipality, string MunicipalityName,
     string Name, string? Locality);
 
+internal readonly record struct ForeignMunicipality(string Name, string Area, string? AlternateName = null);
+
 internal readonly record struct ForeignAccessRow(string Country, int RegionCode, string Area, long AccessId, int StreetId,
     string Municipality, int CivicNumber, string Exponent, int? LatitudeE7, int? LongitudeE7, bool Precise, string? PostalCode);
 
@@ -16,7 +18,27 @@ internal sealed class ForeignStreetCatalog(string country)
     private readonly Dictionary<ForeignStreet, int> ids = new();
     private readonly Dictionary<int, ForeignStreet> streets = new();
 
+    private readonly Dictionary<int, SortedSet<string>> otherNames = new();
+    private readonly Dictionary<string, string> townNames = new(StringComparer.Ordinal);
+
     public string Country { get; } = country;
+
+    public bool WantsExtras { get; init; }
+
+    public IReadOnlyCollection<string> OtherNames(int id) => otherNames.TryGetValue(id, out var names) ? names : [];
+
+    public void AddOtherName(int id, string name)
+    {
+        if (!otherNames.TryGetValue(id, out var names)) otherNames.Add(id, names = new SortedSet<string>(StringComparer.Ordinal));
+        names.Add(name);
+    }
+
+    public string? SecondName(string code, string name) => townNames.GetValueOrDefault(code) ?? ForeignCivicPackGenerator.AlternateName(Country, name);
+
+    public void NoteTown(string code, ForeignMunicipality town)
+    {
+        if (town.AlternateName is { } other) townNames[code] = other;
+    }
 
     public IReadOnlyDictionary<int, ForeignStreet> Streets => streets;
 

@@ -1,0 +1,310 @@
+# Kunnat: municipality code \t name \t area (maakunta). Tilastokeskus classification 2026 (CC BY 4.0, «Lähde: Tilastokeskus»).
+# A fourth column is the Swedish name, where it differs: the same classification as published in code list kunta_1_20260101 (koodistot.suomi.fi).
+005	Alajärvi	14
+009	Alavieska	17
+010	Alavus	14	Alavo
+016	Asikkala	07
+018	Askola	01
+019	Aura	02
+020	Akaa	06	Ackas
+035	Brändö	21
+043	Eckerö	21
+046	Enonkoski	10
+047	Enontekiö	19	Enontekis
+049	Espoo	01	Esbo
+050	Eura	04
+051	Eurajoki	04	Euraåminne
+052	Evijärvi	14
+060	Finström	21
+061	Forssa	05
+062	Föglö	21
+065	Geta	21
+069	Haapajärvi	17
+071	Haapavesi	17
+072	Hailuoto	17	Karlö
+074	Halsua	16	Halso
+075	Hamina	08	Fredrikshamn
+076	Hammarland	21
+077	Hankasalmi	13
+078	Hanko	01	Hangö
+079	Harjavalta	04
+081	Hartola	07	Gustav Adolfs
+082	Hattula	05
+086	Hausjärvi	05
+090	Heinävesi	12
+091	Helsinki	01	Helsingfors
+092	Vantaa	01	Vanda
+097	Hirvensalmi	10
+098	Hollola	07
+102	Huittinen	04	Vittis
+103	Humppila	05
+105	Hyrynsalmi	18
+106	Hyvinkää	01	Hyvinge
+108	Hämeenkyrö	06	Tavastkyro
+109	Hämeenlinna	05	Tavastehus
+111	Heinola	07
+139	Ii	17	Ijo
+140	Iisalmi	11	Idensalmi
+142	Iitti	07	Itis
+143	Ikaalinen	06	Ikalis
+145	Ilmajoki	14	Ilmola
+146	Ilomantsi	12	Ilomants
+148	Inari	19	Enare
+149	Inkoo	01	Ingå
+151	Isojoki	14	Storå
+152	Isokyrö	14	Storkyro
+153	Imatra	09
+165	Janakkala	05
+167	Joensuu	12
+169	Jokioinen	05	Jockis
+170	Jomala	21
+171	Joroinen	11	Jorois
+172	Joutsa	13
+176	Juuka	12	Juga
+177	Juupajoki	06
+178	Juva	10
+179	Jyväskylä	13
+181	Jämijärvi	04
+182	Jämsä	13
+186	Järvenpää	01	Träskända
+202	Kaarina	02	S:t Karins
+204	Kaavi	11
+205	Kajaani	18	Kajana
+208	Kalajoki	17
+211	Kangasala	06
+213	Kangasniemi	10
+214	Kankaanpää	04
+216	Kannonkoski	13
+217	Kannus	16
+218	Karijoki	14	Bötom
+224	Karkkila	01	Högfors
+226	Karstula	13
+230	Karvia	04
+231	Kaskinen	15	Kaskö
+232	Kauhajoki	14
+233	Kauhava	14
+235	Kauniainen	01	Grankulla
+236	Kaustinen	16	Kaustby
+239	Keitele	11
+240	Kemi	19
+241	Keminmaa	19
+244	Kempele	17
+245	Kerava	01	Kervo
+249	Keuruu	13	Keuru
+250	Kihniö	06
+256	Kinnula	13
+257	Kirkkonummi	01	Kyrkslätt
+260	Kitee	12	Kides
+261	Kittilä	19
+263	Kiuruvesi	11
+265	Kivijärvi	13
+271	Kokemäki	04	Kumo
+272	Kokkola	16	Karleby
+273	Kolari	19
+275	Konnevesi	13
+276	Kontiolahti	12	Kontiolax
+280	Korsnäs	15
+284	Koski Tl	02	Koskis
+285	Kotka	08
+286	Kouvola	08
+287	Kristiinankaupunki	15	Kristinestad
+288	Kruunupyy	15	Kronoby
+290	Kuhmo	18
+291	Kuhmoinen	06	Kuhmois
+295	Kumlinge	21
+297	Kuopio	11
+300	Kuortane	14
+301	Kurikka	14
+304	Kustavi	02	Gustavs
+305	Kuusamo	17
+309	Outokumpu	12
+312	Kyyjärvi	13
+316	Kärkölä	07
+317	Kärsämäki	17
+318	Kökar	21
+320	Kemijärvi	19
+322	Kemiönsaari	02	Kimitoön
+398	Lahti	07	Lahtis
+399	Laihia	15	Laihela
+400	Laitila	02	Letala
+402	Lapinlahti	11
+403	Lappajärvi	14
+405	Lappeenranta	09	Villmanstrand
+407	Lapinjärvi	01	Lappträsk
+408	Lapua	14	Lappo
+410	Laukaa	13	Laukas
+416	Lemi	09
+417	Lemland	21
+418	Lempäälä	06
+420	Leppävirta	11
+421	Lestijärvi	16
+422	Lieksa	12
+423	Lieto	02	Lundo
+425	Liminka	17	Limingo
+426	Liperi	12	Libelits
+430	Loimaa	02
+433	Loppi	05
+434	Loviisa	01	Lovisa
+435	Luhanka	13
+436	Lumijoki	17
+438	Lumparland	21
+440	Luoto	15	Larsmo
+441	Luumäki	09
+444	Lohja	01	Lojo
+445	Parainen	02	Pargas
+475	Maalahti	15	Malax
+478	Maarianhamina	21	Mariehamn
+480	Marttila	02	S:t Mårtens
+481	Masku	02
+483	Merijärvi	17
+484	Merikarvia	04	Sastmola
+489	Miehikkälä	08
+491	Mikkeli	10	S:t Michel
+494	Muhos	17
+495	Multia	13
+498	Muonio	19
+499	Mustasaari	15	Korsholm
+500	Muurame	13
+503	Mynämäki	02	Virmo
+504	Myrskylä	01	Mörskom
+505	Mäntsälä	01
+507	Mäntyharju	10
+508	Mänttä-Vilppula	06
+529	Naantali	02	Nådendal
+531	Nakkila	04
+535	Nivala	17
+536	Nokia	06
+538	Nousiainen	02	Nousis
+541	Nurmes	12
+543	Nurmijärvi	01
+545	Närpiö	15	Närpes
+560	Orimattila	07
+561	Oripää	02
+562	Orivesi	06
+563	Oulainen	17
+564	Oulu	17	Uleåborg
+576	Padasjoki	07
+577	Paimio	02	Pemar
+578	Paltamo	18
+580	Parikkala	09
+581	Parkano	06
+583	Pelkosenniemi	19
+584	Perho	16
+592	Petäjävesi	13
+593	Pieksämäki	10
+595	Pielavesi	11
+598	Pietarsaari	15	Jakobstad
+599	Pedersören kunta	15	Pedersöre
+601	Pihtipudas	13
+604	Pirkkala	06	Birkala
+607	Polvijärvi	12
+608	Pomarkku	04	Påmark
+609	Pori	04	Björneborg
+611	Pornainen	01	Borgnäs
+614	Posio	19
+615	Pudasjärvi	17
+616	Pukkila	01
+619	Punkalaidun	06
+620	Puolanka	18
+623	Puumala	10
+624	Pyhtää	08	Pyttis
+625	Pyhäjoki	17
+626	Pyhäjärvi	17
+630	Pyhäntä	17
+631	Pyhäranta	02
+635	Pälkäne	06
+636	Pöytyä	02
+638	Porvoo	01	Borgå
+678	Raahe	17	Brahestad
+680	Raisio	02	Reso
+681	Rantasalmi	10
+683	Ranua	19
+684	Rauma	04	Raumo
+686	Rautalampi	11
+687	Rautavaara	11
+689	Rautjärvi	09
+691	Reisjärvi	17
+694	Riihimäki	05
+697	Ristijärvi	18
+698	Rovaniemi	19
+700	Ruokolahti	09	Ruokolax
+702	Ruovesi	06
+704	Rusko	02
+707	Rääkkylä	12
+710	Raasepori	01	Raseborg
+729	Saarijärvi	13
+732	Salla	19
+734	Salo	02
+736	Saltvik	21
+738	Sauvo	02	Sagu
+739	Savitaipale	09
+740	Savonlinna	10	Nyslott
+742	Savukoski	19
+743	Seinäjoki	14
+746	Sievi	17
+747	Siikainen	04	Siikais
+748	Siikajoki	17
+749	Siilinjärvi	11
+751	Simo	19
+753	Sipoo	01	Sibbo
+755	Siuntio	01	Sjundeå
+758	Sodankylä	19
+759	Soini	14
+761	Somero	02
+762	Sonkajärvi	11
+765	Sotkamo	18
+766	Sottunga	21
+768	Sulkava	10
+771	Sund	21
+777	Suomussalmi	18
+778	Suonenjoki	11
+781	Sysmä	07
+783	Säkylä	04
+785	Vaala	17
+790	Sastamala	06
+791	Siikalatva	17
+831	Taipalsaari	09
+832	Taivalkoski	17
+833	Taivassalo	02	Tövsala
+834	Tammela	05
+837	Tampere	06	Tammerfors
+844	Tervo	11
+845	Tervola	19
+846	Teuva	14	Östermark
+848	Tohmajärvi	12
+849	Toholampi	16
+850	Toivakka	13
+851	Tornio	19	Torneå
+853	Turku	02	Åbo
+854	Pello	19
+857	Tuusniemi	11
+858	Tuusula	01	Tusby
+859	Tyrnävä	17
+886	Ulvila	04	Ulvsby
+887	Urjala	06
+889	Utajärvi	17
+890	Utsjoki	19
+892	Uurainen	13
+893	Uusikaarlepyy	15	Nykarleby
+895	Uusikaupunki	02	Nystad
+905	Vaasa	15	Vasa
+908	Valkeakoski	06
+915	Varkaus	11
+918	Vehmaa	02	Vemo
+921	Vesanto	11
+922	Vesilahti	06
+924	Veteli	16	Vetil
+925	Vieremä	11
+927	Vihti	01	Vichtis
+931	Viitasaari	13
+934	Vimpeli	14	Vindala
+935	Virolahti	08	Vederlax
+936	Virrat	06	Virdois
+941	Vårdö	21
+946	Vöyri	15	Vörå
+976	Ylitornio	19	Övertorneå
+977	Ylivieska	17
+980	Ylöjärvi	06
+981	Ypäjä	05
+989	Ähtäri	14	Etseri
+992	Äänekoski	13

@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run: { description: "Build and verify only", type: boolean, default: true }
+      rebuild_italy: { description: "Build Italy again after a generator correction", type: boolean, default: false }
 permissions: { contents: write }
 concurrency: { group: civic-refresh, cancel-in-progress: false }   # one writer
 jobs:
@@ -18,7 +19,7 @@ jobs:
         with: { dotnet-version: "11.0.x" }
       - run: dotnet build -c Release generator
       - name: Refresh
-        run: node refresh.mjs ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node refresh.mjs ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.rebuild_italy && '--rebuild-italy' || '' }}
       - name: Keep the state and the download counts (a commit also keeps the schedule alive)
         if: ${{ always() && !inputs.dry_run }}
         run: |
